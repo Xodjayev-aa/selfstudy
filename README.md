@@ -148,6 +148,14 @@ Adjust the `cron:` line for your timezone.
 3. **Deploy**. Add your production URL to Supabase (Site URL + redirect URLs, step 6 above)
    and to Google Cloud (step 4), and set the GitHub `APP_URL` secret.
 4. Hobby plan is free for personal/non-commercial use — perfect here.
+   - ⚠️ If visitors (or you, signed out) hit a Vercel login wall instead of the app:
+     **Settings → Deployment Protection → Vercel Authentication** → set to **None**
+     (or exclude Production). A learning site should be publicly open; protection is for private previews.
+   - A first production deployment of this repo is already live at
+     `https://codepath-phi.vercel.app` (guest mode until you add the env keys above —
+     add them, then redeploy: **Deployments → ⋯ → Redeploy**, or push a new commit).
+     After adding env vars, also set the GitHub Actions secrets `APP_URL` + `CRON_SECRET`
+     (see §3) to switch on daily reminders.
 
 ### Option B — Cloudflare (Workers via the OpenNext adapter)
 
