@@ -1,0 +1,2261 @@
+{
+  "generatedBy": "scripts/build-curriculum.mjs — edit scripts/content-*.mjs and re-run `npm run curriculum`",
+  "tracks": [
+    {
+      "id": "python",
+      "title": "Python",
+      "tagline": "From first variable to clean, typed, async code.",
+      "accent": "amber",
+      "modules": [
+        {
+          "slug": "variables-and-types",
+          "title": "Variables & Types",
+          "level": "Beginner",
+          "order": 1,
+          "minutes": 25,
+          "description": "Names that point at values, the built-in types, and how Python figures types out for you.",
+          "lessons": [
+            {
+              "slug": "values-names-and-types",
+              "title": "Values, Names & Types",
+              "minutes": 12,
+              "what": [
+                "A variable is not a box — it is a sticky label stuck onto a value. `name = \"Aisha\"` creates the string value \"Aisha\" and binds the name `name` to it. Rebinding the name just moves the label; the old value is left for Python's garbage collector.",
+                "Every value has a type: `int`, `float`, `str`, `bool`, `NoneType`, and more. Types matter because they decide what you can do — you can add two ints, but adding an int to a string raises a `TypeError`. Use `type(x)` (or `isinstance(x, int)`) whenever you are unsure."
+              ],
+              "filename": "greeting.py",
+              "code": "name = \"Aisha\"          # str\nage = 16             # int\nheight = 1.68        # float\nis_student = True    # bool\n\nprint(name, \"is\", age, \"years old\")\nprint(type(age), type(height), type(is_student))\n\nage = age + 1        # rebind: label now points at 17\nprint(\"Next year:\", age)",
+              "breakdown": [
+                [
+                  "name = \"Aisha\"",
+                  "Creates a string value and binds the name `name` to it. No type is declared — Python infers `str`."
+                ],
+                [
+                  "age = 16  /  height = 1.68",
+                  "`16` is an `int`, `1.68` is a `float`. The dot is what makes it floating-point, not the size of the number."
+                ],
+                [
+                  "is_student = True",
+                  "Booleans are `True`/`False` with a capital first letter. They behave like 1/0 in arithmetic, but read them as yes/no."
+                ],
+                [
+                  "print(type(age), …)",
+                  "`type()` shows the type of the bound value. Print it liberally while learning — guessing is slower than asking."
+                ],
+                [
+                  "age = age + 1",
+                  "Reads the current value (16), builds a NEW int (17), rebinds `age` to it. The old 17… er, 16, is now unreferenced."
+                ]
+              ],
+              "mistakes": [
+                "Using `=` inside a condition (`if age = 18:`) — that is assignment; comparisons use `==`.",
+                "Expecting `age + \" years\"` to work — Python never auto-converts types. Use an f-string: `f\"{age} years\"`.",
+                "Naming with spaces or digits first (`my var`, `2fast`) — names must be valid identifiers; use snake_case."
+              ],
+              "challenge": "Create three variables about yourself (a name, a city, a number). Print a sentence like “Aisha lives in Tashkent and likes 7.” Then print each variable's type.",
+              "checklist": [
+                {
+                  "id": "read",
+                  "label": "I read “What It Is” carefully"
+                },
+                {
+                  "id": "breakdown",
+                  "label": "I studied the line-by-line breakdown"
+                },
+                {
+                  "id": "ran-code",
+                  "label": "I ran / tried the code example myself"
+                },
+                {
+                  "id": "challenge",
+                  "label": "I completed the mini-challenge"
+                },
+                {
+                  "id": "teach-back",
+                  "label": "I could explain this out loud without looking"
+                }
+              ],
+              "moduleSlug": "variables-and-types",
+              "moduleTitle": "Variables & Types",
+              "track": "python",
+              "language": "python"
+            },
+            {
+              "slug": "strings-numbers-booleans",
+              "title": "Strings, Numbers & Booleans",
+              "minutes": 13,
+              "what": [
+                "Strings are sequences of characters: you can slice them (`text[0]`, `text[2:5]`), measure them (`len`), and transform them (`.upper()`, `.strip()`). Numbers come in `int` and `float` flavours, and Python's operators include `//` (floor division) and `%` (remainder) — both beginners constantly need.",
+                "F-strings are the modern way to build display text: `f\"{name} scored {score:.1f}\"` embeds expressions and even formats them (`.1f` = one decimal place). Prefer them over `+` concatenation, which forces every piece to already be a string."
+              ],
+              "filename": "strings.py",
+              "code": "topic = \"Python\"\nscore = 87.456\n\nprint(topic.upper())        # PYTHON\nprint(topic[0], topic[-1])  # P  n\nprint(topic[2:4])           # th\n\nprint(f\"{topic} score: {score:.1f}\")  # Python score: 87.5\nprint(17 // 5, 17 % 5)                # 3 2\nprint(len(topic))                     # 6",
+              "breakdown": [
+                [
+                  "topic.upper()",
+                  "Strings are immutable: methods return NEW strings, they don't edit in place. You must use the return value."
+                ],
+                [
+                  "topic[0]  /  topic[-1]",
+                  "Indexing starts at 0; `-1` means “last character”. Indices are positions, not counts."
+                ],
+                [
+                  "topic[2:4]",
+                  "Slicing takes characters 2 and 3 — the end index is EXCLUSIVE. `2:4` never includes index 4."
+                ],
+                [
+                  "f\"{score:.1f}\"",
+                  "Format spec `.1f`: f = fixed-point float, 1 = one digit after the point. Rounds, doesn't truncate."
+                ],
+                [
+                  "17 // 5  and  17 % 5",
+                  "`//` discards the remainder (3); `%` keeps only the remainder (2). Together they recover dividend = q×divisor + r."
+                ]
+              ],
+              "mistakes": [
+                "Writing `topic.upper()` on its own line and expecting `topic` to change — assign it back: `topic = topic.upper()`.",
+                "Off-by-one slicing: expecting `topic[0:6]` on a 6-char string to fail — it won't; slices are forgiving and clamp.",
+                "Mixing `/` (always float) with `//` (floor): `17 / 5 == 3.4` but `17 // 5 == 3`."
+              ],
+              "challenge": "Ask for a word (hard-code one). Print it reversed using slicing, its length, and a sentence built with an f-string that includes a float formatted to 2 decimals.",
+              "checklist": [
+                {
+                  "id": "read",
+                  "label": "I read “What It Is” carefully"
+                },
+                {
+                  "id": "breakdown",
+                  "label": "I studied the line-by-line breakdown"
+                },
+                {
+                  "id": "ran-code",
+                  "label": "I ran / tried the code example myself"
+                },
+                {
+                  "id": "challenge",
+                  "label": "I completed the mini-challenge"
+                },
+                {
+                  "id": "teach-back",
+                  "label": "I could explain this out loud without looking"
+                }
+              ],
+              "moduleSlug": "variables-and-types",
+              "moduleTitle": "Variables & Types",
+              "track": "python",
+              "language": "python"
+            }
+          ]
+        },
+        {
+          "slug": "control-flow",
+          "title": "Control Flow",
+          "level": "Beginner",
+          "order": 2,
+          "minutes": 35,
+          "description": "Decide with if/elif/else, repeat with for and while, and steer loops with break and continue.",
+          "lessons": [
+            {
+              "slug": "conditions-if-elif-else",
+              "title": "Conditions: if / elif / else",
+              "minutes": 11,
+              "what": [
+                "Programs that only run top-to-bottom are scripts; programs that branch are software. An `if` block runs only when its condition is truthy. `elif` chains check alternatives in order, and `else` catches everything left. The moment one branch runs, Python skips the rest of that chain.",
+                "Comparisons (`==`, `!=`, `<`, `>=`) produce booleans, and `and` / `or` / `not` combine them with short-circuit evaluation: `and` stops at the first falsy value, `or` at the first truthy one. Indentation (4 spaces) is the block structure — there are no braces."
+              ],
+              "filename": "grades.py",
+              "code": "score = 82\n\nif score >= 90:\n    grade = \"A\"\nelif score >= 70:\n    grade = \"B\"\nelif score >= 50:\n    grade = \"C\"\nelse:\n    grade = \"retry\"\n\nprint(\"Grade:\", grade)\n\nif score >= 50 and score < 70:\n    print(\"Passed, but keep practising.\")",
+              "breakdown": [
+                [
+                  "if score >= 90:",
+                  "Tests the top condition. The colon opens a block; everything indented 4 spaces belongs to it."
+                ],
+                [
+                  "elif score >= 70:",
+                  "Only reached if the `if` was falsy. Chains are checked top-to-bottom, first match wins."
+                ],
+                [
+                  "else:",
+                  "No condition — runs when every test above failed. At most ONE branch of the chain ever runs."
+                ],
+                [
+                  "grade = \"B\"",
+                  "Assignment inside a branch: whichever branch runs sets `grade`. All paths here set it, so the later print is safe."
+                ],
+                [
+                  "and",
+                  "`and` requires BOTH sides truthy and short-circuits: if `score >= 50` is False, the right side is never evaluated."
+                ]
+              ],
+              "mistakes": [
+                "Trailing colon missing, or mixed tabs/spaces — Python raises `IndentationError`/`SyntaxError`. Be consistent: 4 spaces.",
+                "Using `=` instead of `==` in a condition (SyntaxError) or `is` for value comparison (`is` checks identity — use for `None` only).",
+                "Testing `x == True` — redundant; just write `if x:`."
+              ],
+              "challenge": "Write a pass/fail checker for three scores. For each, print “pass” only if score ≥ 60 AND attendance (a bool you set) is True — use a single `if` with `and`.",
+              "checklist": [
+                {
+                  "id": "read",
+                  "label": "I read “What It Is” carefully"
+                },
+                {
+                  "id": "breakdown",
+                  "label": "I studied the line-by-line breakdown"
+                },
+                {
+                  "id": "ran-code",
+                  "label": "I ran / tried the code example myself"
+                },
+                {
+                  "id": "challenge",
+                  "label": "I completed the mini-challenge"
+                },
+                {
+                  "id": "teach-back",
+                  "label": "I could explain this out loud without looking"
+                }
+              ],
+              "moduleSlug": "control-flow",
+              "moduleTitle": "Control Flow",
+              "track": "python",
+              "language": "python"
+            },
+            {
+              "slug": "loops-for-and-while",
+              "title": "Loops: for & while",
+              "minutes": 14,
+              "what": [
+                "A `for` loop iterates over a sequence — each iteration binds the loop variable to the next item. `range(n)` generates 0…n-1, and `enumerate()` gives you index + item together, which is the correct replacement for manual counters in most cases.",
+                "A `while` loop repeats while a condition stays true — ideal when you don't know the count in advance (reading input until “quit”). Danger: if the condition never becomes false, the loop never ends. `break` exits immediately; `continue` skips to the next iteration."
+              ],
+              "filename": "loops.py",
+              "code": "for i in range(3):\n    print(\"count\", i)          # 0, 1, 2\n\nwords = [\"sun\", \"moon\", \"star\"]\nfor idx, w in enumerate(words):\n    print(idx, w.upper())\n\nn = 3\nwhile n > 0:\n    print(\"n =\", n)\n    n -= 1                     # <-- this line prevents forever",
+              "breakdown": [
+                [
+                  "for i in range(3):",
+                  "`range(3)` yields 0, 1, 2 — end excluded. `i` is rebound fresh each iteration."
+                ],
+                [
+                  "enumerate(words)",
+                  "Yields `(0, \"sun\")`, `(1, \"moon\")`, … unpacked into `idx, w`. Prefer this over `range(len(words))`."
+                ],
+                [
+                  "while n > 0:",
+                  "Condition checked BEFORE every iteration, including the first. False at the start = zero iterations."
+                ],
+                [
+                  "n -= 1",
+                  "Shorthand for `n = n - 1`. Forgetting progress like this is the classic infinite-loop bug."
+                ],
+                [
+                  "(no else/break shown)",
+                  "Add `break` to exit early (found the item!) and `continue` to skip one iteration (not this item)."
+                ]
+              ],
+              "mistakes": [
+                "Mutating a list while looping over it (`for x in lst: lst.remove(x)`) — skips items. Iterate a copy or build a new list.",
+                "Off-by-one with `range(1, 11)` expecting 1…10 inclusive — that's correct here (stop excluded), but `range(10)` starts at 0, not 1.",
+                "Infinite `while` loops: always ask “what changes so the condition becomes False?”"
+              ],
+              "challenge": "Print a multiplication table 1×1 … 5×5 using nested loops, then rewrite the inner repetition as a `while` loop that counts down from 5 to 1.",
+              "checklist": [
+                {
+                  "id": "read",
+                  "label": "I read “What It Is” carefully"
+                },
+                {
+                  "id": "breakdown",
+                  "label": "I studied the line-by-line breakdown"
+                },
+                {
+                  "id": "ran-code",
+                  "label": "I ran / tried the code example myself"
+                },
+                {
+                  "id": "challenge",
+                  "label": "I completed the mini-challenge"
+                },
+                {
+                  "id": "teach-back",
+                  "label": "I could explain this out loud without looking"
+                }
+              ],
+              "moduleSlug": "control-flow",
+              "moduleTitle": "Control Flow",
+              "track": "python",
+              "language": "python"
+            }
+          ]
+        },
+        {
+          "slug": "functions-and-scope",
+          "title": "Functions & Scope",
+          "level": "Beginner",
+          "order": 3,
+          "minutes": 35,
+          "description": "Name a block of logic, pass inputs, return outputs — and understand where names live.",
+          "lessons": [
+            {
+              "slug": "functions-and-return",
+              "title": "Functions & return",
+              "minutes": 12,
+              "what": [
+                "A function packages logic under a name so you can reuse it instead of copy-pasting. Parameters are inputs defined at `def` time; arguments are the actual values passed at call time. `return` hands a value back AND exits the function immediately — anything after it never runs.",
+                "If you forget `return`, the function returns `None` implicitly. And `print` is not `return`: printing shows a human, returning feeds the next line of code. Functions that compute should return; functions that report may print."
+              ],
+              "filename": "functions.py",
+              "code": "def fahrenheit_to_celsius(f):\n    return (f - 32) * 5 / 9\n\ndef announce(name):\n    print(f\"Hello, {name}!\")   # prints, returns None\n\nboiling = fahrenheit_to_celsius(212)\nprint(boiling)                       # 100.0\nprint(announce(\"Aisha\"))             # Hello… then None\n\nprint(fahrenheit_to_celsius(32))     # 0.0",
+              "breakdown": [
+                [
+                  "def fahrenheit_to_celsius(f):",
+                  "`def` defines (but does not run) the function. `f` is a parameter — a local name to fill in per call."
+                ],
+                [
+                  "return (f - 32) * 5 / 9",
+                  "Sends the computed value to the caller and exits. Parentheses make the order of operations explicit."
+                ],
+                [
+                  "boiling = fahrenheit_to_celsius(212)",
+                  "Call with argument 212 → `f` is 212 inside → returns 100.0 → bound to `boiling`."
+                ],
+                [
+                  "print(announce(\"Aisha\"))",
+                  "`announce` prints its greeting, returns None, then the outer print shows “None”. Classic beginner surprise."
+                ],
+                [
+                  "(no return) → None",
+                  "A function with no `return` statement returns `None`. Check with `print(...)` when a result looks empty."
+                ]
+              ],
+              "mistakes": [
+                "Calling the function before defining it — Python executes top-to-bottom; `def` must come first (except inside other functions).",
+                "Printing inside a compute-function and expecting a usable value back. Return the value; print at the call site.",
+                "Forgetting parentheses: `f` vs `f()` — one is the function object, the other is a call."
+              ],
+              "challenge": "Write `area(w, h)` that returns `w * h`, and `describe(w, h)` that prints a sentence using `area`. Call both with different numbers and confirm only one prints.",
+              "checklist": [
+                {
+                  "id": "read",
+                  "label": "I read “What It Is” carefully"
+                },
+                {
+                  "id": "breakdown",
+                  "label": "I studied the line-by-line breakdown"
+                },
+                {
+                  "id": "ran-code",
+                  "label": "I ran / tried the code example myself"
+                },
+                {
+                  "id": "challenge",
+                  "label": "I completed the mini-challenge"
+                },
+                {
+                  "id": "teach-back",
+                  "label": "I could explain this out loud without looking"
+                }
+              ],
+              "moduleSlug": "functions-and-scope",
+              "moduleTitle": "Functions & Scope",
+              "track": "python",
+              "language": "python"
+            },
+            {
+              "slug": "scope-args-and-defaults",
+              "title": "Scope, Args & Defaults",
+              "minutes": 13,
+              "what": [
+                "Scope answers “where can this name be seen?” Names defined inside a function are local — invisible outside. Reading a global is allowed, but assigning inside a function creates a local unless you declare `global`. The LEGB rule (Local → Enclosing → Global → Built-in) describes the lookup order.",
+                "Default parameter values (`def greet(name=\"guest\")`) supply arguments when the caller omits them. `*args` collects extra positional arguments into a tuple; `**kwargs` collects keyword arguments into a dict. One trap: mutable defaults (`def f(items=[])`) are created ONCE and shared between calls — use `None` instead."
+              ],
+              "filename": "scope.py",
+              "code": "counter = 0\n\ndef add(a, b=10):\n    counter_local = a + b      # local name\n    return counter_local\n\ndef total(*numbers):\n    return sum(numbers)\n\nprint(add(5))                  # 15 (b defaults to 10)\nprint(add(5, 1))               # 6\nprint(total(1, 2, 3, 4))       # 10\nprint(counter)                 # still 0 — untouched",
+              "breakdown": [
+                [
+                  "counter = 0  (module level)",
+                  "A global. Functions may READ it freely; the count never changed because nothing rebinds it."
+                ],
+                [
+                  "def add(a, b=10):",
+                  "`b=10` is a default evaluated once at definition time. Required params must precede defaulted ones."
+                ],
+                [
+                  "counter_local = a + b",
+                  "Local to this call. A second call gets a fresh `counter_local` — locals don't persist."
+                ],
+                [
+                  "def total(*numbers):",
+                  "`*numbers` packs all extra positionals into a tuple `(1, 2, 3, 4)`. `sum()` then adds them."
+                ],
+                [
+                  "print(counter)  →  0",
+                  "Proof of scope: assignments inside `add` never touched the global. Use `global counter` only when truly needed."
+                ]
+              ],
+              "mistakes": [
+                "Mutable default trap: `def f(x, seen=[])` accumulates across calls because the list is created once. Use `seen=None` then `seen = seen or []`.",
+                "Reading a local before assignment in the same function (`UnboundLocalError`) — Python treats any assigned name as local throughout the function.",
+                "Reaching for `global` often — a smell. Pass values in and return new ones instead."
+              ],
+              "challenge": "Write `join_words(first, *rest, sep=\"-\")` returning sep.join of all words. Call it with 1 word and with 5 words, once with a custom separator.",
+              "checklist": [
+                {
+                  "id": "read",
+                  "label": "I read “What It Is” carefully"
+                },
+                {
+                  "id": "breakdown",
+                  "label": "I studied the line-by-line breakdown"
+                },
+                {
+                  "id": "ran-code",
+                  "label": "I ran / tried the code example myself"
+                },
+                {
+                  "id": "challenge",
+                  "label": "I completed the mini-challenge"
+                },
+                {
+                  "id": "teach-back",
+                  "label": "I could explain this out loud without looking"
+                }
+              ],
+              "moduleSlug": "functions-and-scope",
+              "moduleTitle": "Functions & Scope",
+              "track": "python",
+              "language": "python"
+            }
+          ]
+        },
+        {
+          "slug": "data-structures",
+          "title": "Data Structures",
+          "level": "Intermediate",
+          "order": 4,
+          "minutes": 40,
+          "description": "Lists, tuples, dicts and sets — choosing the right container, plus comprehensions.",
+          "lessons": [
+            {
+              "slug": "lists-and-tuples",
+              "title": "Lists & Tuples",
+              "minutes": 13,
+              "what": [
+                "A list is an ordered, mutable sequence: you can append, insert, remove, sort and slice it. A tuple is the ordered, immutable sibling — fixed once created, which makes it safe for constants and hashable as a dict key. Methods like `.append()` mutate in place and return `None`.",
+                "Pythonic iteration pairs items with `enumerate()`, and membership tests (`in`) are linear for lists. When you only need to know “is it there, yes/no, fast”, a set (next lesson) does the job in constant time."
+              ],
+              "filename": "lists.py",
+              "code": "scores = [88, 72, 95]\nscores.append(60)          # in-place, returns None\nscores.sort()\nprint(scores)              # [60, 72, 88, 95]\nprint(scores[1:3])         # [72, 88]\n\npoint = (3, 4)             # tuple: fixed\nx, y = point               # unpacking\nprint(x, y, len(scores))   # 3 4 4",
+              "breakdown": [
+                [
+                  "scores.append(60)",
+                  "Mutates the list in place and returns `None`. `scores = scores.append(60)` would WIPE your list to None."
+                ],
+                [
+                  "scores.sort()",
+                  "Sorts ascending in place. For a new sorted copy use `sorted(scores)`. Strings sort by Unicode code points."
+                ],
+                [
+                  "scores[1:3]",
+                  "Slice = new list with items 1 and 2 (end exclusive). Slicing never modifies the original."
+                ],
+                [
+                  "point = (3, 4)",
+                  "Tuple literal. Parentheses are optional (`point = 3, 4`) but explicit is clearer. Tuples reject item assignment."
+                ],
+                [
+                  "x, y = point",
+                  "Unpacking binds both at once. Lengths must match or you get `ValueError`."
+                ]
+              ],
+              "mistakes": [
+                "Assigning the result of `.append()`/`.sort()` (both return None) and losing the list.",
+                "Comparing a list to a tuple (`[1,2] == (1,2)` is False) — different types, never equal.",
+                "Modifying a list during iteration over it — iterate over `list(lst)` or build a new list."
+              ],
+              "challenge": "Given `[5, 1, 9, 1, 7]`, remove duplicates WITHOUT a set (hint: loop + `not in`), sort descending with `reverse=True`, and print the middle element.",
+              "checklist": [
+                {
+                  "id": "read",
+                  "label": "I read “What It Is” carefully"
+                },
+                {
+                  "id": "breakdown",
+                  "label": "I studied the line-by-line breakdown"
+                },
+                {
+                  "id": "ran-code",
+                  "label": "I ran / tried the code example myself"
+                },
+                {
+                  "id": "challenge",
+                  "label": "I completed the mini-challenge"
+                },
+                {
+                  "id": "teach-back",
+                  "label": "I could explain this out loud without looking"
+                }
+              ],
+              "moduleSlug": "data-structures",
+              "moduleTitle": "Data Structures",
+              "track": "python",
+              "language": "python"
+            },
+            {
+              "slug": "dicts-sets-comprehensions",
+              "title": "Dicts, Sets & Comprehensions",
+              "minutes": 15,
+              "what": [
+                "A dict maps keys to values — `{\"name\": \"Aisha\", \"age\": 16}`. Keys must be hashable (strings, numbers, tuples). Since Python 3.7, dicts preserve insertion order. Use `.get(key, default)` to avoid `KeyError`, and direct indexing when absence should be an error.",
+                "A set is an unordered bag of unique hashables with O(1) membership and fast union/intersection/difference. Comprehensions build lists/dicts/sets in one readable line: `[transform(x) for x in items if condition]` — the `for` reads left-to-right like English (“for each x in items, if…, give me transform(x)”)."
+              ],
+              "filename": "dicts.py",
+              "code": "user = {\"name\": \"Aisha\", \"city\": \"Tashkent\"}\nuser[\"age\"] = 16\nprint(user.get(\"country\", \"Uzbekistan\"))\n\ntags = {\"python\", \"css\", \"python\"}   # set: duplicate gone\nprint(len(tags))                     # 2\n\nsquares = [n * n for n in range(5) if n % 2 == 0]\nprint(squares)                       # [0, 4, 16]",
+              "breakdown": [
+                [
+                  "user[\"age\"] = 16",
+                  "Dict item assignment adds or replaces. Reading a missing key with `user[\"x\"]` raises `KeyError`."
+                ],
+                [
+                  ".get(\"country\", \"Uzbekistan\")",
+                  "Safe read: returns the default instead of raising. Use when absence is normal, not a bug."
+                ],
+                [
+                  "{\"python\", \"css\", \"python\"}",
+                  "Set literal silently drops the duplicate. Sets are unordered — never rely on iteration order."
+                ],
+                [
+                  "[n * n for n in range(5) if n % 2 == 0]",
+                  "One line = loop + filter + transform. Order: `for` first, `if` filters, expression builds each item."
+                ],
+                [
+                  "len(tags) == 2",
+                  "Proof the second \"python\" was discarded — sets enforce uniqueness by construction."
+                ]
+              ],
+              "mistakes": [
+                "Using a list as a dict key — lists are unhashable (`TypeError`). Use a tuple instead.",
+                "Expecting set/dict ordering for sets (dicts now preserve insertion order; sets do not). Sort when output order matters.",
+                "Over-nesting comprehensions into unreadable one-liners — if it needs a comment to explain, write a loop."
+              ],
+              "challenge": "From `[\"an\", \"banana\", \"cat\", \"apple\"]`, build a dict mapping each word to its length using a comprehension, then a set of just the words longer than 3 letters.",
+              "checklist": [
+                {
+                  "id": "read",
+                  "label": "I read “What It Is” carefully"
+                },
+                {
+                  "id": "breakdown",
+                  "label": "I studied the line-by-line breakdown"
+                },
+                {
+                  "id": "ran-code",
+                  "label": "I ran / tried the code example myself"
+                },
+                {
+                  "id": "challenge",
+                  "label": "I completed the mini-challenge"
+                },
+                {
+                  "id": "teach-back",
+                  "label": "I could explain this out loud without looking"
+                }
+              ],
+              "moduleSlug": "data-structures",
+              "moduleTitle": "Data Structures",
+              "track": "python",
+              "language": "python"
+            }
+          ]
+        },
+        {
+          "slug": "oop",
+          "title": "Object-Oriented Python",
+          "level": "Intermediate",
+          "order": 5,
+          "minutes": 45,
+          "description": "Classes, instances, inheritance and dunder methods — modelling behaviour with data.",
+          "lessons": [
+            {
+              "slug": "classes-and-instances",
+              "title": "Classes & Instances",
+              "minutes": 14,
+              "what": [
+                "A class is a blueprint; instances are the objects built from it. `__init__` runs on construction and `self` is the instance being built — every method receives it automatically. Attributes set on `self` belong to the instance; attributes set on the class are shared defaults.",
+                "Methods are just functions defined in the class body. The first parameter is conventionally `self`, however you name it doesn't matter to Python — but everyone (and every linter) expects `self`. `@property` turns a method into an attribute-like getter, which we'll meet again in type-hinting."
+              ],
+              "filename": "student.py",
+              "code": "class Student:\n    school = \"CodePath\"          # class attribute (shared)\n\n    def __init__(self, name, score):\n        self.name = name         # instance attribute\n        self.score = score\n\n    def passed(self):\n        return self.score >= 50\n\n    def __str__(self):\n        return f\"{self.name} ({self.score})\"\n\ns = Student(\"Aisha\", 82)\nprint(s, s.passed(), s.school)   # Aisha (82) True CodePath",
+              "breakdown": [
+                [
+                  "school = \"CodePath\"",
+                  "Class attribute: one copy shared by all instances. `s.school` finds it via the class when the instance lacks it."
+                ],
+                [
+                  "def __init__(self, name, score):",
+                  "Dunder (“double underscore”) constructor hook. Called automatically by `Student(\"Aisha\", 82)`."
+                ],
+                [
+                  "self.name = name",
+                  "Instance attribute — each Student gets its own `name`. Left side is the attribute, right side the parameter."
+                ],
+                [
+                  "def passed(self):",
+                  "Instance method. Call it as `s.passed()` — `s` fills in `self` automatically."
+                ],
+                [
+                  "def __str__(self):",
+                  "Hook for `print(s)`/f-strings. Without it you'd see an ugly `<Student object at 0x…>`."
+                ]
+              ],
+              "mistakes": [
+                "Forgetting `self` in a method signature, or calling `s.passed` without `()` and printing a method object.",
+                "Shadowing a class attribute unintentionally: `s.school = \"Other\"` creates an instance attribute that hides the class one for `s` only.",
+                "Mutable class attributes (`tags = []` on the class) shared across instances — the #1 OOP bug. Initialise mutables in `__init__`."
+              ],
+              "challenge": "Add a `grade()` method returning \"A\"/\"B\"/\"C\" from score, and an `HonorStudent(Student)` subclass that lowers the pass mark to 80 for honours. Print both.",
+              "checklist": [
+                {
+                  "id": "read",
+                  "label": "I read “What It Is” carefully"
+                },
+                {
+                  "id": "breakdown",
+                  "label": "I studied the line-by-line breakdown"
+                },
+                {
+                  "id": "ran-code",
+                  "label": "I ran / tried the code example myself"
+                },
+                {
+                  "id": "challenge",
+                  "label": "I completed the mini-challenge"
+                },
+                {
+                  "id": "teach-back",
+                  "label": "I could explain this out loud without looking"
+                }
+              ],
+              "moduleSlug": "oop",
+              "moduleTitle": "Object-Oriented Python",
+              "track": "python",
+              "language": "python"
+            },
+            {
+              "slug": "inheritance-and-dunders",
+              "title": "Inheritance & Dunder Methods",
+              "minutes": 15,
+              "what": [
+                "Inheritance lets a subclass reuse and override a parent's behaviour: `class HonorStudent(Student)` starts with everything `Student` has, then replaces what differs. `super().__init__(...)` calls the parent constructor so you don't duplicate setup. Prefer composition (has-a) over inheritance (is-a) when the relationship isn't truly hierarchical.",
+                "Dunder methods are Python's protocol hooks: `__len__`, `__iter__`, `__eq__`, `__repr__` teach your objects how built-ins should treat them. Implementing a handful makes your classes feel native — `len(x)`, `for x in obj`, `x == y` all “just work”."
+              ],
+              "filename": "inheritance.py",
+              "code": "class Team:\n    def __init__(self, members):\n        self.members = list(members)\n    def __len__(self):\n        return len(self.members)\n    def __contains__(self, name):\n        return name in self.members\n    def __eq__(self, other):\n        return set(self.members) == set(other.members)\n\na = Team([\"Aisha\", \"Bob\"])\nb = Team([\"Bob\", \"Aisha\"])\nprint(len(a), \"Bob\" in a, a == b)   # 2 True True",
+              "breakdown": [
+                [
+                  "class Team:",
+                  "No parent class listed → implicitly inherits `object`, which Python gives every class."
+                ],
+                [
+                  "def __len__(self):",
+                  "Teaches `len(a)`. Must return a non-negative int; empty/no `__len__` raises `TypeError` on `len()`."
+                ],
+                [
+                  "def __contains__(self, name):",
+                  "Teaches the `in` operator. Without it, Python falls back to iterating via `__iter__`/`__getitem__`."
+                ],
+                [
+                  "def __eq__(self, other):",
+                  "Teaches `==`. Note: overriding `__eq__` makes instances unhashable by default unless you also define `__hash__`."
+                ],
+                [
+                  "set(self.members) == set(other.members)",
+                  "Order-insensitive equality — same members, any order, counts equal. A design choice, made explicit."
+                ]
+              ],
+              "mistakes": [
+                "Overriding `__init__` in a subclass and forgetting `super().__init__()` — parent attributes silently missing.",
+                "Defining `__eq__` but expecting `a == b` chains or hashing to still work — define `__hash__` if you need dict/set use.",
+                "Deep inheritance pyramids (5 levels). Composition and small classes beat long `is-a` chains."
+              ],
+              "challenge": "Give `Team` an `__iter__` yielding members one by one, and a `__repr__` like `Team(['Aisha', 'Bob'])`. Verify `list(a)` and `print(a)` in the REPL.",
+              "checklist": [
+                {
+                  "id": "read",
+                  "label": "I read “What It Is” carefully"
+                },
+                {
+                  "id": "breakdown",
+                  "label": "I studied the line-by-line breakdown"
+                },
+                {
+                  "id": "ran-code",
+                  "label": "I ran / tried the code example myself"
+                },
+                {
+                  "id": "challenge",
+                  "label": "I completed the mini-challenge"
+                },
+                {
+                  "id": "teach-back",
+                  "label": "I could explain this out loud without looking"
+                }
+              ],
+              "moduleSlug": "oop",
+              "moduleTitle": "Object-Oriented Python",
+              "track": "python",
+              "language": "python"
+            }
+          ]
+        },
+        {
+          "slug": "file-io-and-errors",
+          "title": "File I/O & Errors",
+          "level": "Intermediate",
+          "order": 6,
+          "minutes": 40,
+          "description": "Read and write files safely with `with`, and handle failure with try/except/finally.",
+          "lessons": [
+            {
+              "slug": "files-and-with",
+              "title": "Files & the with Statement",
+              "minutes": 13,
+              "what": [
+                "Files are streams: `open(path, \"r\")` gives you a handle, and `with` guarantees the file is closed even when exceptions occur — it calls `__enter__`/`__exit__` for you. Modes matter: `\"r\"` read (must exist), `\"w\"` write (truncates!), `\"a\"` append, `\"x\"` create-new-only. Text mode decodes using an encoding — always pass `encoding=\"utf-8\"`.",
+                "Reading whole files (`read()`) is fine for small files; for large ones iterate line by line, which uses constant memory. Writing with `writelines` or repeated `write` is fine, but buffering means data may not flush until close — another reason `with` is non-negotiable."
+              ],
+              "filename": "notes.py",
+              "code": "with open(\"notes.txt\", \"w\", encoding=\"utf-8\") as f:\n    f.write(\"line one\\n\")\n    f.write(\"line two\\n\")\n\nwith open(\"notes.txt\", encoding=\"utf-8\") as f:\n    for line in f:\n        print(\">\", line.strip())",
+              "breakdown": [
+                [
+                  "with open(…, \"w\", …) as f:",
+                  "`\"w\"` truncates/creates the file. `with` ensures close at block exit — even if `write` raises."
+                ],
+                [
+                  "f.write(\"line one\\n\")",
+                  "Writes exactly that text including the newline (no auto-newline, unlike `print`). Returns characters written."
+                ],
+                [
+                  "encoding=\"utf-8\"",
+                  "Explicit decoding — without it, the platform default (often cp1252 on Windows) can corrupt non-ASCII text."
+                ],
+                [
+                  "for line in f:",
+                  "Lazy line-by-line iteration: constant memory regardless of file size. Each line keeps its trailing `\\n`."
+                ],
+                [
+                  "line.strip()",
+                  "Removes surrounding whitespace/newline for display. The file content itself is unchanged."
+                ]
+              ],
+              "mistakes": [
+                "Opening with `\"w\"` when you meant `\"a\"` — `w` deletes existing content instantly.",
+                "Forgetting to close files (or relying on garbage collection) — always use `with`.",
+                "Assuming `write` adds a newline — it doesn't. Include `\\n` yourself or use `print(…, file=f)`."
+              ],
+              "challenge": "Write your three favourite study topics to `topics.txt` with `with`, then read them back and print striker-numbered lines like `1. Python`.",
+              "checklist": [
+                {
+                  "id": "read",
+                  "label": "I read “What It Is” carefully"
+                },
+                {
+                  "id": "breakdown",
+                  "label": "I studied the line-by-line breakdown"
+                },
+                {
+                  "id": "ran-code",
+                  "label": "I ran / tried the code example myself"
+                },
+                {
+                  "id": "challenge",
+                  "label": "I completed the mini-challenge"
+                },
+                {
+                  "id": "teach-back",
+                  "label": "I could explain this out loud without looking"
+                }
+              ],
+              "moduleSlug": "file-io-and-errors",
+              "moduleTitle": "File I/O & Errors",
+              "track": "python",
+              "language": "python"
+            },
+            {
+              "slug": "exceptions-try-except",
+              "title": "Exceptions: try / except / finally",
+              "minutes": 14,
+              "what": [
+                "An exception is Python's way of saying “this operation failed” — instead of returning error codes, it unwinds the call stack looking for a handler. `try` marks the risky block, `except SomeError` catches matching failures, `else` runs on success, and `finally` ALWAYS runs (cleanup, closing, unlocking).",
+                "Catch specific exceptions, never bare `except:` — a blanket catch hides real bugs. Use EAFP (“easier to ask forgiveness than permission”): try the operation, handle failure. Raise your own with `raise ValueError(\"msg\")` when inputs break your function's contract."
+              ],
+              "filename": "safe_input.py",
+              "code": "def safe_int(text):\n    try:\n        return int(text)\n    except ValueError:\n        return None        # graceful fallback\n    finally:\n        print(\"attempt logged\")\n\nfor raw in [\"42\", \"oops\", \"7\"]:\n    print(raw, \"->\", safe_int(raw))",
+              "breakdown": [
+                [
+                  "try:",
+                  "Runs `int(text)`. Any `ValueError` jumps straight to the matching `except` — the rest of `try` is skipped."
+                ],
+                [
+                  "except ValueError:",
+                  "Catches ONLY ValueError. A TypeError here would propagate up and crash loudly — by design."
+                ],
+                [
+                  "return None  (in except)",
+                  "The handler can return a sentinel. Callers must check for None — document that contract."
+                ],
+                [
+                  "finally:",
+                  "Runs on EVERY path: success, caught error, even `return` inside try. Perfect for cleanup/logging."
+                ],
+                [
+                  "int(\"oops\")",
+                  "Raises `ValueError: invalid literal for int()`. The exception object carries the message — `except ValueError as e` captures it as `e`."
+                ]
+              ],
+              "mistakes": [
+                "Bare `except:` swallowing `KeyboardInterrupt` and real bugs. Always name the exception; order specific→general.",
+                "Catching and silently `pass`-ing — failures become invisible. At minimum log or return a clear sentinel.",
+                "Using exceptions for normal control flow (e.g. probing membership in a loop) — exceptions are for exceptional cases, and they're slow when raised constantly."
+              ],
+              "challenge": "Write `divide(a, b)` that returns `a / b`, catches `ZeroDivisionError` returning the string `\"cannot divide by zero\"`, and prints \"done\" in `finally`. Test division by zero.",
+              "checklist": [
+                {
+                  "id": "read",
+                  "label": "I read “What It Is” carefully"
+                },
+                {
+                  "id": "breakdown",
+                  "label": "I studied the line-by-line breakdown"
+                },
+                {
+                  "id": "ran-code",
+                  "label": "I ran / tried the code example myself"
+                },
+                {
+                  "id": "challenge",
+                  "label": "I completed the mini-challenge"
+                },
+                {
+                  "id": "teach-back",
+                  "label": "I could explain this out loud without looking"
+                }
+              ],
+              "moduleSlug": "file-io-and-errors",
+              "moduleTitle": "File I/O & Errors",
+              "track": "python",
+              "language": "python"
+            }
+          ]
+        },
+        {
+          "slug": "decorators-generators-asyncio",
+          "title": "Decorators, Generators & Asyncio",
+          "level": "Advanced",
+          "order": 7,
+          "minutes": 55,
+          "description": "Wrap functions, stream values lazily, and run concurrent I/O — the advanced Python toolkit.",
+          "lessons": [
+            {
+              "slug": "decorators-and-generators",
+              "title": "Decorators & Generators",
+              "minutes": 16,
+              "what": [
+                "A decorator is a function that takes a function and returns a replacement — `@decorator` above a `def` is sugar for `func = decorator(func)`. Wrappers must preserve metadata with `@functools.wraps`, forward `*args/**kwargs`, and decide whether to call the original. Frameworks use decorators for routes, auth, caching and logging everywhere.",
+                "A generator function contains `yield` instead of `return`: calling it produces a generator object that computes values lazily, one per `next()`. Pipelines like `(x*x for x in range(10**9) if x % 2)` stream without building giant lists — memory stays O(1) while a list comprehension would be O(n)."
+              ],
+              "filename": "advanced.py",
+              "code": "from functools import wraps\n\ndef logged(fn):\n    @wraps(fn)\n    def wrapper(*args, **kwargs):\n        print(\"calling\", fn.__name__)\n        return fn(*args, **kwargs)\n    return wrapper\n\n@logged\ndef add(a, b):\n    return a + b\n\ndef evens(n):\n    for i in range(n):\n        if i % 2 == 0:\n            yield i          # pause & hand out one value\n\nprint(add(2, 3))             # calling add → 5\nprint(list(evens(6)))        # [0, 2, 4]",
+              "breakdown": [
+                [
+                  "def logged(fn):",
+                  "The decorator receives the original function as `fn`. It returns `wrapper`, which REPLACES `add`."
+                ],
+                [
+                  "@wraps(fn)",
+                  "Copies `__name__`/docstring onto the wrapper — without it, debugging and `help()` show “wrapper”."
+                ],
+                [
+                  "def wrapper(*args, **kwargs):",
+                  "Accepts anything the original accepted, passes it through untouched. Generic plumbing."
+                ],
+                [
+                  "yield i",
+                  "Suspends the generator, emits `i`, and resumes right here on the next `next()` — locals preserved between yields."
+                ],
+                [
+                  "list(evens(6))",
+                  "`list()` drains the generator. Until something consumes it, a generator does ZERO work — that's laziness."
+                ]
+              ],
+              "mistakes": [
+                "Decorator that forgets to `return fn(*args, **kwargs)` — the wrapped function silently returns None.",
+                "Expecting a generator to restart: exhausted generators stay exhausted (`list(g)` twice → second is `[]`). Call the function again.",
+                "Using `return` with a value inside a generator — that value becomes `StopIteration.value`, not a yielded item. (Bare `return` just ends it.)"
+              ],
+              "challenge": "Write a `@timer` decorator using `time.perf_counter()` that prints elapsed seconds, decorate a `sum(range(10**6))` loop, and compare with printing before/after manually.",
+              "checklist": [
+                {
+                  "id": "read",
+                  "label": "I read “What It Is” carefully"
+                },
+                {
+                  "id": "breakdown",
+                  "label": "I studied the line-by-line breakdown"
+                },
+                {
+                  "id": "ran-code",
+                  "label": "I ran / tried the code example myself"
+                },
+                {
+                  "id": "challenge",
+                  "label": "I completed the mini-challenge"
+                },
+                {
+                  "id": "teach-back",
+                  "label": "I could explain this out loud without looking"
+                }
+              ],
+              "moduleSlug": "decorators-generators-asyncio",
+              "moduleTitle": "Decorators, Generators & Asyncio",
+              "track": "python",
+              "language": "python"
+            },
+            {
+              "slug": "asyncio-basics",
+              "title": "Asyncio Basics",
+              "minutes": 15,
+              "what": [
+                "`async def` defines a coroutine function; calling it creates a coroutine object that does nothing until awaited or scheduled. `await` pauses the coroutine while the event loop runs other tasks — perfect for I/O-bound work (HTTP, files, databases) where the CPU mostly waits. Asyncio is single-threaded cooperative concurrency: tasks must actually await to let others run.",
+                "`asyncio.run(main())` starts the event loop. `asyncio.gather(...)` runs coroutines concurrently and collects results — total time ≈ slowest task, not the sum. CPU-bound work still belongs in threads/processes; asyncio won't speed up pure computation."
+              ],
+              "filename": "async_demo.py",
+              "code": "import asyncio\n\nasync def greet(name, delay):\n    await asyncio.sleep(delay)   # non-blocking pause\n    return f\"Hello, {name}\"\n\nasync def main():\n    results = await asyncio.gather(\n        greet(\"Aisha\", 0.3),\n        greet(\"Bob\", 0.1),\n        greet(\"Chen\", 0.2),\n    )\n    print(results)   # order preserved, ~0.3s total\n\nasyncio.run(main())",
+              "breakdown": [
+                [
+                  "async def greet(…):",
+                  "Defines a coroutine function. `greet(\"Aisha\", 0.3)` alone only CREATES a coroutine — nothing runs yet."
+                ],
+                [
+                  "await asyncio.sleep(delay)",
+                  "Suspends this task without blocking the thread. The loop runs Bob and Chen meanwhile. (Plain `time.sleep` would freeze everything.)"
+                ],
+                [
+                  "asyncio.gather(…)",
+                  "Schedules all three concurrently and awaits their completion. Results come back in ARGUMENT order, not finish order."
+                ],
+                [
+                  "asyncio.run(main())",
+                  "Creates the event loop, runs `main()` to completion, closes the loop. Entry point of every asyncio program."
+                ],
+                [
+                  "return f\"Hello, {name}\"",
+                  "The coroutine's result — what `await` evaluates to inside `gather`."
+                ]
+              ],
+              "mistakes": [
+                "Calling an async function without awaiting/scheduling and wondering why nothing happened (plus a RuntimeWarning: “coroutine never awaited”).",
+                "Using blocking calls (`time.sleep`, heavy loops, sync HTTP) inside coroutines — they stall the whole event loop.",
+                "Expecting asyncio to parallelise CPU work across cores — it gives concurrency for I/O, not parallelism. Use `run_in_executor` or multiprocessing for CPU."
+              ],
+              "challenge": "Gather three `greet` calls with delays 0.5/0.2/0.9 but sequentially await them instead of `gather`. Time both versions with `time.perf_counter()` and explain the difference in two sentences.",
+              "checklist": [
+                {
+                  "id": "read",
+                  "label": "I read “What It Is” carefully"
+                },
+                {
+                  "id": "breakdown",
+                  "label": "I studied the line-by-line breakdown"
+                },
+                {
+                  "id": "ran-code",
+                  "label": "I ran / tried the code example myself"
+                },
+                {
+                  "id": "challenge",
+                  "label": "I completed the mini-challenge"
+                },
+                {
+                  "id": "teach-back",
+                  "label": "I could explain this out loud without looking"
+                }
+              ],
+              "moduleSlug": "decorators-generators-asyncio",
+              "moduleTitle": "Decorators, Generators & Asyncio",
+              "track": "python",
+              "language": "python"
+            }
+          ]
+        },
+        {
+          "slug": "type-hinting-and-performance",
+          "title": "Type Hinting & Performance",
+          "level": "Advanced",
+          "order": 8,
+          "minutes": 50,
+          "description": "Annotate for humans and checkers, model data with dataclasses, and think in Big-O.",
+          "lessons": [
+            {
+              "slug": "type-hints-and-dataclasses",
+              "title": "Type Hints & Dataclasses",
+              "minutes": 15,
+              "what": [
+                "Type hints are annotations — mostly ignored at runtime (except by tools like mypy and IDEs) but invaluable documentation: `def add(a: int, b: int) -> int:` tells every reader, including future-you, exactly what flows where. Modern Python uses `int | None` for “int or nothing”, `list[str]`, and `dict[str, int]`.",
+                "`@dataclass` generates `__init__`, `__repr__` and `__eq__` from field declarations, deleting boilerplate. It validates nothing at runtime — pair it with `__post_init__` for invariants. Typed code catches whole classes of bugs before runtime; untyped code relies on tests alone."
+              ],
+              "filename": "typed.py",
+              "code": "from dataclasses import dataclass\n\n@dataclass\nclass Student:\n    name: str\n    score: int\n    passed: bool = False\n\n    def __post_init__(self):\n        if not 0 <= self.score <= 100:\n            raise ValueError(\"score must be 0..100\")\n        self.passed = self.score >= 50\n\ndef honour_roll(students: list[Student]) -> list[str]:\n    return [s.name for s in students if s.passed]\n\nprint(honour_roll([Student(\"Aisha\", 82), Student(\"Bob\", 40)]))",
+              "breakdown": [
+                [
+                  "@dataclass",
+                  "Class decorator that auto-generates `__init__` from the annotated fields below — no manual constructor."
+                ],
+                [
+                  "name: str  /  score: int",
+                  "Field declarations double as constructor parameters (in order). `passed: bool = False` is an optional field with a default."
+                ],
+                [
+                  "def __post_init__(self):",
+                  "Runs right after the generated `__init__` — the place for cross-field validation and derived values."
+                ],
+                [
+                  "0 <= self.score <= 100",
+                  "Chained comparison: Python evaluates it as `0 <= score and score <= 100`. Raises early, close to the bad data."
+                ],
+                [
+                  "def honour_roll(students: list[Student]) -> list[str]:",
+                  "Full signature typing. Animations aside, think of it as a contract mypy can verify across the whole codebase."
+                ]
+              ],
+              "mistakes": [
+                "Believing hints enforce types at runtime — `Student(\"A\", \"not-an-int\")` still constructs (only `__post_init__` saved us above). Enforcement is your job or mypy's.",
+                "Using mutable defaults in dataclass fields (`tags: list = []`) — dataclasses reject this; use `field(default_factory=list)`.",
+                "Over-annotating private trivial locals while leaving public APIs untyped — annotate boundaries first."
+              ],
+              "challenge": "Model a `Book` dataclass (title, author, pages) with `__post_init__` rejecting pages ≤ 0, then a typed function `total_pages(books: list[Book]) -> int`. Run a type checker (`mypy`) if available and fix what it flags.",
+              "checklist": [
+                {
+                  "id": "read",
+                  "label": "I read “What It Is” carefully"
+                },
+                {
+                  "id": "breakdown",
+                  "label": "I studied the line-by-line breakdown"
+                },
+                {
+                  "id": "ran-code",
+                  "label": "I ran / tried the code example myself"
+                },
+                {
+                  "id": "challenge",
+                  "label": "I completed the mini-challenge"
+                },
+                {
+                  "id": "teach-back",
+                  "label": "I could explain this out loud without looking"
+                }
+              ],
+              "moduleSlug": "type-hinting-and-performance",
+              "moduleTitle": "Type Hinting & Performance",
+              "track": "python",
+              "language": "python"
+            },
+            {
+              "slug": "big-o-and-performance",
+              "title": "Big-O & Performance Habits",
+              "minutes": 14,
+              "what": [
+                "Big-O describes how cost grows with input size n: O(1) constant, O(log n) binary search, O(n) one pass, O(n log n) sorting, O(n²) nested loops. The constant factors matter at small n; the growth rate decides whether your program survives 10× the data. Measure before optimising — `timeit` and profilers beat guessing.",
+                "The highest-leverage Python optimisations are usually algorithmic: replace `x in list` (O(n)) inside a loop with a set lookup (O(1)), precompute outside inner loops, and prefer comprehensions/`sum` over manual accumulation. Micro-optimisations (local variable binding, avoiding attribute lookups) come last, if at all."
+              ],
+              "filename": "performance.py",
+              "code": "import timeit\n\nnames = [\"Aisha\", \"Bob\", \"Chen\", \"Dana\"] * 2500  # 10 000 items\n\ndef slow_count(targets):\n    total = 0\n    for t in targets:\n        if t in names:          # O(n) scan per target\n            total += 1\n    return total\n\ndef fast_count(targets):\n    name_set = set(names)       # build once: O(n)\n    return sum(1 for t in targets if t in name_set)  # O(1) each\n\nprint(timeit.timeit(lambda: slow_count(names[:50]), number=20))\nprint(timeit.timeit(lambda: fast_count(names[:50]), number=20))",
+              "breakdown": [
+                [
+                  "names = […] * 2500",
+                  "List multiplication repeats the 4 names 2500 times → 10 000 items, so scans hurt realistically."
+                ],
+                [
+                  "if t in names:",
+                  "List membership is a linear scan — O(n). Inside a loop over targets it compounds to O(n × m)."
+                ],
+                [
+                  "name_set = set(names)",
+                  "One O(n) build buys O(1) average lookups forever after. The classic space-for-time trade."
+                ],
+                [
+                  "sum(1 for t in targets …)",
+                  "Generator expression feeds `sum` lazily — no intermediate list built. Same trick, less memory."
+                ],
+                [
+                  "timeit.timeit(…, number=20)",
+                  "Runs the callable 20× and times it, warming caches. ALWAYS benchmark claims like “sets are faster” on your machine."
+                ]
+              ],
+              "mistakes": [
+                "Optimising the wrong thing: shaving microseconds while an O(n²) algorithm melts at production scale. Fix growth rates first.",
+                "String concatenation in a hot loop (`s += piece` re-copies the string) — collect in a list and `\"\"`.join it.",
+                "Premature micro-optimisation obscuring readable code. Profile, fix the 1% hot spot, keep the rest clear."
+              ],
+              "challenge": "Time `sum` over `list(range(10**6))` three ways: manual for-loop, built-in `sum`, and a numpy-less generator expression. Report ratios and explain each gap in Big-O terms.",
+              "checklist": [
+                {
+                  "id": "read",
+                  "label": "I read “What It Is” carefully"
+                },
+                {
+                  "id": "breakdown",
+                  "label": "I studied the line-by-line breakdown"
+                },
+                {
+                  "id": "ran-code",
+                  "label": "I ran / tried the code example myself"
+                },
+                {
+                  "id": "challenge",
+                  "label": "I completed the mini-challenge"
+                },
+                {
+                  "id": "teach-back",
+                  "label": "I could explain this out loud without looking"
+                }
+              ],
+              "moduleSlug": "type-hinting-and-performance",
+              "moduleTitle": "Type Hinting & Performance",
+              "track": "python",
+              "language": "python"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "css",
+      "title": "CSS",
+      "tagline": "Selectors to container queries — layout anything, beautifully.",
+      "accent": "violet",
+      "modules": [
+        {
+          "slug": "selectors-and-box-model",
+          "title": "Selectors & Box Model",
+          "level": "Beginner",
+          "order": 1,
+          "minutes": 35,
+          "description": "Target elements precisely, resolve specificity conflicts, and master the box every element lives in.",
+          "lessons": [
+            {
+              "slug": "selectors-and-specificity",
+              "title": "Selectors & Specificity",
+              "minutes": 14,
+              "what": [
+                "Selectors are how CSS finds elements to style. Type selectors (`p`), class selectors (`.card`), ID selectors (`#header`), attribute selectors (`input[type=\"email\"]`), and combinators (`>`, space, `+`, `~`) let you target almost any relationship in the document without touching the HTML.",
+                "When rules collide, specificity decides the winner: the tuple (inline, IDs, classes/attributes/pseudo-classes, elements) is compared lexicographically. `!important` beats everything — and that's usually a smell. The tie-breaker is source order: later wins at equal specificity."
+              ],
+              "filename": "selectors.css",
+              "code": "/* target: paragraphs inside .card, but not nested lists */\n.card > p { color: #1e293b; }\n\n/* class + pseudo-class beats a lone class */\n.btn:hover { background: #4f46e5; }\n\n/* attribute selector: no extra class needed */\ninput[type=\"email\"] { border-color: #94a3b8; }\n\n/* the universal selector: use sparingly (it hits everything) */\n* { box-sizing: border-box; }",
+              "breakdown": [
+                [
+                  ".card > p",
+                  "Child combinator `>`: direct-child paragraphs only. A space (` .card p`) would match at ANY depth, including inside nested lists."
+                ],
+                [
+                  ".btn:hover",
+                  "Pseudo-class `:hover` adds class-level specificity (0,2,0) — it beats plain `.btn` (0,1,0) without `!important`."
+                ],
+                [
+                  "input[type=\"email\"]",
+                  "Type + attribute = (0,1,1). Targets by markup already present — no utility class required."
+                ],
+                [
+                  "* { box-sizing: border-box; }",
+                  "Universal selector = (0,0,0) specificity — loses to everything, which makes it safe for global resets like this one."
+                ],
+                [
+                  "specificity math",
+                  "Compare left-to-right: one ID beats any number of classes. `!important` inverts the cascade — last resort only."
+                ]
+              ],
+              "mistakes": [
+                "Fighting specificity wars with `!important` and ever-longer selector chains — instead, lower the losing rule or restructure classes.",
+                "Over-nesting selectors (`.header .nav .list .item a …`) — brittle when markup changes. Prefer flat, reusable classes.",
+                "Using IDs for styling (only one per page; specificity 1,0,0 makes overrides painful). Reserve IDs for anchors/JS hooks."
+              ],
+              "challenge": "Style a fake form: give `input[type=\"password\"]` a red border via attribute selector, make it blue on `:focus`, and explain (in a comment) the specificity of each rule.",
+              "checklist": [
+                {
+                  "id": "read",
+                  "label": "I read “What It Is” carefully"
+                },
+                {
+                  "id": "breakdown",
+                  "label": "I studied the line-by-line breakdown"
+                },
+                {
+                  "id": "ran-code",
+                  "label": "I ran / tried the code example myself"
+                },
+                {
+                  "id": "challenge",
+                  "label": "I completed the mini-challenge"
+                },
+                {
+                  "id": "teach-back",
+                  "label": "I could explain this out loud without looking"
+                }
+              ],
+              "moduleSlug": "selectors-and-box-model",
+              "moduleTitle": "Selectors & Box Model",
+              "track": "css",
+              "language": "css"
+            },
+            {
+              "slug": "the-box-model",
+              "title": "The Box Model",
+              "minutes": 13,
+              "what": [
+                "Every element is a rectangle of four layers: content, padding (inside, clickable area), border, and margin (outside, transparent). The total size = content + padding + border + margin — which is why a `width: 200px` box with `padding: 20px` surprises beginners by rendering 240px wide under the default `content-box`.",
+                "`box-sizing: border-box` fixes the mental model: the declared width INCLUDES padding and border, so `width: 200px` is 200px total. Margins COLLAPSE between siblings (the larger margin wins, they don't add) — the most misunderstood behaviour in CSS. Margins also collapse through parents unless padding/border/flex/grid intervenes."
+              ],
+              "filename": "box-model.css",
+              "code": ".card {\n  /* content-box (default): total = 200 + 2*20 + 2*2 = 244px */\n  width: 200px;\n  padding: 20px;\n  border: 2px solid #334155;\n  margin: 16px;\n}\n\n.card {\n  /* border-box: total stays exactly 200px — much saner */\n  box-sizing: border-box;\n  width: 200px;\n  padding: 20px;\n  border: 2px solid #334155;\n}\n\n/* sibling margins collapse: gap is 24px, NOT 24+16 */\n.first  { margin-bottom: 24px; }\n.second { margin-top: 16px; }",
+              "breakdown": [
+                [
+                  "width: 200px  (content-box)",
+                  "Declares the CONTENT width. Padding and border are added on top: 200 + 40 + 4 = 244px rendered."
+                ],
+                [
+                  "padding: 20px",
+                  "Space inside the border, around the content. Background colour extends into padding — margins stay transparent."
+                ],
+                [
+                  "box-sizing: border-box",
+                  "The one-line fix. Declared width now absorbs padding+border; content shrinks to compensate."
+                ],
+                [
+                  "margin: 16px",
+                  "Transparent space outside the border. Vertical margins between siblings collapse to the larger value."
+                ],
+                [
+                  ".first + .second gap",
+                  "24px bottom + 16px top margins collapse to max(24, 16) = 24px — not 40px. Intentional design from CSS's typographic roots."
+                ]
+              ],
+              "mistakes": [
+                "Forgetting `box-sizing: border-box` globally, then wondering why grids overflow by a few px.",
+                "Expecting margins to add up — they collapse. Use `gap` in flex/grid or padding on parents for predictable spacing.",
+                "Setting explicit heights on text containers — content grows and overflows. Prefer `min-height` and let boxes size to content."
+              ],
+              "challenge": "Build two 200px boxes (content-box vs border-box) with 24px padding and a 4px border, side by side on a dashed outline. Measure both in devtools and write down actual rendered widths.",
+              "checklist": [
+                {
+                  "id": "read",
+                  "label": "I read “What It Is” carefully"
+                },
+                {
+                  "id": "breakdown",
+                  "label": "I studied the line-by-line breakdown"
+                },
+                {
+                  "id": "ran-code",
+                  "label": "I ran / tried the code example myself"
+                },
+                {
+                  "id": "challenge",
+                  "label": "I completed the mini-challenge"
+                },
+                {
+                  "id": "teach-back",
+                  "label": "I could explain this out loud without looking"
+                }
+              ],
+              "moduleSlug": "selectors-and-box-model",
+              "moduleTitle": "Selectors & Box Model",
+              "track": "css",
+              "language": "css"
+            }
+          ]
+        },
+        {
+          "slug": "typography-and-colors",
+          "title": "Typography & Colors",
+          "level": "Beginner",
+          "order": 2,
+          "minutes": 35,
+          "description": "Font stacks, fluid sizing, line-height rhythm — and a colour system built on variables (next module's superpower).",
+          "lessons": [
+            {
+              "slug": "type-fonts-and-color",
+              "title": "Type, Fonts & Color",
+              "minutes": 14,
+              "what": [
+                "Web fonts load from a server (`@font-face` or Google Fonts) and fall back through a stack: `font-family: Inter, system-ui, sans-serif`. `font-weight` and `font-style` select variants; browsers SYNTHESISE missing ones (faux bold/italic) if you don't load them — load exactly the weights you use. `line-height` controls leading: unitless values (`1.6`) scale with font-size and inherit sanely.",
+                "Colour formats: hex, `rgb()/rgba()`, modern `hsl()/oklch()`. oklch matches human perception, so equal lightness steps LOOK equal — ideal for generated scales. Contrast matters: body text needs ≥ 4.5:1 against its background (WCAG AA)."
+              ],
+              "filename": "type.css",
+              "code": "@import url(\"https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap\");\n\nbody {\n  font-family: Inter, system-ui, sans-serif;\n  font-size: 1rem;        /* 16px by default */\n  line-height: 1.6;       /* unitless: scales with font-size */\n  color: oklch(0.28 0.03 260);\n  background: oklch(0.99 0.005 260);\n}\n\nh1 {\n  font-weight: 800;\n  letter-spacing: -0.02em;  /* tighten big headlines */\n  line-height: 1.1;\n}",
+              "breakdown": [
+                [
+                  "@import url(…Inter:wght@400;600;800…)",
+                  "Loads exactly three weights. (In production prefer a <link> — @import blocks rendering until the CSS downloads.)"
+                ],
+                [
+                  "font-family: Inter, system-ui, sans-serif",
+                  "Fallback stack: brand font → OS UI font → generic. Missing webfont still looks native and clean."
+                ],
+                [
+                  "line-height: 1.6",
+                  "Unitless multiplier of font-size (25.6px here). Unlike `160%`/px it inherits as a FACTOR, so children rescale correctly."
+                ],
+                [
+                  "color: oklch(0.28 0.03 260)",
+                  "Lightness 28%, tiny chroma, hue 260° (blue-violet). Perceptually uniform — equal L steps look equal."
+                ],
+                [
+                  "letter-spacing: -0.02em",
+                  "Tight headline tracking. `em` units scale with the element's own font-size, so it works at any size."
+                ]
+              ],
+              "mistakes": [
+                "Loading a whole font family (9 weights × formats) for a page that uses two — page weight explodes. Subset and load only what's used.",
+                "`line-height` in px on a parent: children inherit the fixed px, wrecking their own leading. Use unitless.",
+                "Pure black text (`#000`) on pure white — harsh. Slightly softened neutrals (oklch 0.28 on 0.99) feel premium and still pass AA."
+              ],
+              "challenge": "Set body copy to a 65ch max-width (readable measure!), line-height 1.7, and check two text/background pairs with a contrast checker. Note the ratios in a comment.",
+              "checklist": [
+                {
+                  "id": "read",
+                  "label": "I read “What It Is” carefully"
+                },
+                {
+                  "id": "breakdown",
+                  "label": "I studied the line-by-line breakdown"
+                },
+                {
+                  "id": "ran-code",
+                  "label": "I ran / tried the code example myself"
+                },
+                {
+                  "id": "challenge",
+                  "label": "I completed the mini-challenge"
+                },
+                {
+                  "id": "teach-back",
+                  "label": "I could explain this out loud without looking"
+                }
+              ],
+              "moduleSlug": "typography-and-colors",
+              "moduleTitle": "Typography & Colors",
+              "track": "css",
+              "language": "css"
+            },
+            {
+              "slug": "units-and-sizing",
+              "title": "Units & Sizing",
+              "minutes": 12,
+              "what": [
+                "Absolute units (`px`) are literal; relative units scale: `rem` = root font-size (usually 16px, user-adjustable — always size text in rem so browser accessibility settings work), `em` = parent's font-size (compounds dangerously in nested components), `%` = containing block. Viewport units: `vw/vh`, and the modern `svh/dvh` that account for mobile browser chrome.",
+                "`ch` measures the width of the “0” glyph — perfect for text measure (`max-width: 65ch`). `min()`, `max()` and `clamp()` turn sizing into formulas: `clamp(1rem, 2.5vw, 1.5rem)` gives fluid type with hard limits, no media queries needed."
+              ],
+              "filename": "units.css",
+              "code": ".prose { max-width: 65ch; }            /* readable line length */\n\nh1 { font-size: clamp(2rem, 6vw, 3.5rem); }  /* fluid, bounded */\n\n.hero { min-height: 100svh; }            /* small-viewport height */\n\n.card {\n  width: min(90vw, 26rem);   /* narrower of the two */\n  padding: 1.5em;            /* relative to THIS element's font-size */\n  font-size: 1.125rem;       /* relative to root — 18px */\n}",
+              "breakdown": [
+                [
+                  "max-width: 65ch",
+                  "≈65 zero-glyphs ≈ 60–75 characters per line — the classic readable measure for body copy."
+                ],
+                [
+                  "clamp(2rem, 6vw, 3.5rem)",
+                  "Middle value grows with viewport; clamped to [2rem, 3.5rem]. Fluid type with zero media queries."
+                ],
+                [
+                  "min-height: 100svh",
+                  "`svh` = smallest viewport (browser chrome shown). Avoids the mobile jump-cut that `vh` heroes suffer."
+                ],
+                [
+                  "width: min(90vw, 26rem)",
+                  "Responsive without breakpoints: 90% of screen on phones, capped at 26rem on desktops."
+                ],
+                [
+                  "padding: 1.5em",
+                  "`em` on padding = 1.5 × THIS element's font-size. Change the font-size and padding rescales — a feature for components, a trap in nests."
+                ]
+              ],
+              "mistakes": [
+                "Sizing all text in px — users who raise their browser font size get nothing. Use `rem` for type.",
+                "`em` font-size compounding: nested 1.2em × 1.2em × 1.2em explodes. Prefer `rem` below the root.",
+                "100vh heroes on mobile Safari popping as the URL bar hides — reach for `svh`/`dvh`."
+              ],
+              "challenge": "Make an h1 with clamp() (1.75rem → 3rem), a container `width: min(92vw, 70rem)`, and a button whose padding in `em` rescales when you change its font-size. Verify in devtools at two widths.",
+              "checklist": [
+                {
+                  "id": "read",
+                  "label": "I read “What It Is” carefully"
+                },
+                {
+                  "id": "breakdown",
+                  "label": "I studied the line-by-line breakdown"
+                },
+                {
+                  "id": "ran-code",
+                  "label": "I ran / tried the code example myself"
+                },
+                {
+                  "id": "challenge",
+                  "label": "I completed the mini-challenge"
+                },
+                {
+                  "id": "teach-back",
+                  "label": "I could explain this out loud without looking"
+                }
+              ],
+              "moduleSlug": "typography-and-colors",
+              "moduleTitle": "Typography & Colors",
+              "track": "css",
+              "language": "css"
+            }
+          ]
+        },
+        {
+          "slug": "flexbox",
+          "title": "Flexbox",
+          "level": "Beginner",
+          "order": 3,
+          "minutes": 40,
+          "description": "One-dimensional layout: distribute space along a row or column, align, wrap and grow/shrink items.",
+          "lessons": [
+            {
+              "slug": "flex-container",
+              "title": "The Flex Container",
+              "minutes": 13,
+              "what": [
+                "Flexbox lays out items along ONE main axis (row by default) and one cross axis. `display: flex` makes children flex items. `justify-content` distributes them along the main axis; `align-items` aligns across it. `gap` spaces them — use it instead of margins between items.",
+                "`flex-direction: column` swaps the axes (then `justify-content` is vertical). `flex-wrap: wrap` lets items spill onto multiple lines — essential for responsive rows. Axis confusion is the #1 flexbox bug: always name which axis is main before reaching for properties."
+              ],
+              "filename": "flexbox.css",
+              "code": ".toolbar {\n  display: flex;\n  flex-direction: row;          /* main axis → horizontal */\n  justify-content: space-between; /* spread along main axis */\n  align-items: center;          /* align along cross axis */\n  gap: 1rem;\n  flex-wrap: wrap;\n}\n\n.sidebar-layout {\n  display: flex;\n  flex-direction: column;       /* axes swap */\n  justify-content: flex-start;  /* now VERTICAL distribution */\n}",
+              "breakdown": [
+                [
+                  "display: flex",
+                  "Container becomes flex formatting context; direct children become flex items (their floats/margins behave differently)."
+                ],
+                [
+                  "flex-direction: row",
+                  "Main axis left→right. Every `justify-*` property refers to THIS axis. Flip to `column` and they all rotate 90°."
+                ],
+                [
+                  "justify-content: space-between",
+                  "First item flush start, last flush end, leftover space distributed between. Other values: `center`, `space-around` (edge half-spaces), `space-evenly` (equal everywhere)."
+                ],
+                [
+                  "align-items: center",
+                  "Cross-axis alignment for all items at once. Per-item override: `align-self` on the child."
+                ],
+                [
+                  "gap: 1rem",
+                  "Real gaps between rows AND columns — replaced the hacky negative-margin tricks of the float era."
+                ]
+              ],
+              "mistakes": [
+                "Expecting `justify-content` to centre vertically in the default row direction — that's `align-items`. Draw the axes first.",
+                "Items shrinking unexpectedly: flex items default `flex-shrink: 1`. Set `flex: none` (or min-width) for items that must not compress.",
+                "Nesting flex containers with stray margins instead of `gap` — margins don't collapse in flex, so gaps end up inconsistent."
+              ],
+              "challenge": "Build a navbar: logo left, links centre, button right — one flex line, wraps on narrow screens (`flex-wrap`), items vertically centred, 1.5rem gaps. No floats, no absolutes.",
+              "checklist": [
+                {
+                  "id": "read",
+                  "label": "I read “What It Is” carefully"
+                },
+                {
+                  "id": "breakdown",
+                  "label": "I studied the line-by-line breakdown"
+                },
+                {
+                  "id": "ran-code",
+                  "label": "I ran / tried the code example myself"
+                },
+                {
+                  "id": "challenge",
+                  "label": "I completed the mini-challenge"
+                },
+                {
+                  "id": "teach-back",
+                  "label": "I could explain this out loud without looking"
+                }
+              ],
+              "moduleSlug": "flexbox",
+              "moduleTitle": "Flexbox",
+              "track": "css",
+              "language": "css"
+            },
+            {
+              "slug": "flex-items-that-behave",
+              "title": "Flex Items That Behave",
+              "minutes": 14,
+              "what": [
+                "Three properties govern item sizing: `flex-grow` (absorb extra space, default 0), `flex-shrink` (give space up, default 1), and `flex-basis` (starting size). The shorthand `flex: 1` means grow 1, shrink 1, basis 0 — the item's content size is IGNORED, so siblings share space strictly by grow ratios.",
+                "Watch the classic overflow: flex items refuse to shrink below content size (`min-width: auto` = min-content). Long words or images blow out layouts until you set `min-width: 0` on the item. Text truncation needs `min-width: 0` + `overflow: hidden` + `text-overflow: ellipsis` together."
+              ],
+              "filename": "flex-items.css",
+              "code": ".row { display: flex; gap: 1rem; }\n\n.fixed  { flex: 0 0 200px; }   /* never grow/shrink; 200px wide */\n.fluid  { flex: 1; }          /* grow 1, shrink 1, basis 0 — shares leftover */\n.grower { flex-grow: 2; }     /* takes 2× the free space of grow-1 siblings */\n\n.truncate {\n  min-width: 0;               /* allow shrinking below content size */\n  overflow: hidden;\n  white-space: nowrap;\n  text-overflow: ellipsis;\n}",
+              "breakdown": [
+                [
+                  "flex: 0 0 200px",
+                  "Grow 0, shrink 0, basis 200px — a rigid column. The sidebar pattern. (Write `flex: none` for the common case.)"
+                ],
+                [
+                  "flex: 1",
+                  "Shorthand for `flex: 1 1 0%`. Basis zero means “ignore my content width, split the row equally with other flex:1 items”."
+                ],
+                [
+                  "flex-grow: 2",
+                  "Relative, not absolute: one grow-2 + one grow-1 split free space 2:1. Grow distributes only EXTRA space beyond basis."
+                ],
+                [
+                  "min-width: 0",
+                  "Defeats `min-width: auto` (min-content). Without it, a long unbreakable word forces the item (and row) too wide."
+                ],
+                [
+                  "text-overflow: ellipsis",
+                  "Only renders when overflow is hidden AND white-space is nowrap — all three together, or nothing truncates."
+                ]
+              ],
+              "mistakes": [
+                "Setting `width` on flex items and wondering why flex-basis wins — basis overrides width along the main axis.",
+                "Blaming “flexbox is broken” for overflow: it's `min-width: auto`. The fix is one line: `min-width: 0`.",
+                "`flex: 1` on text blocks of different content lengths expecting content-sized columns — basis 0 erases content size. Use `flex: 1 1 auto` to keep it."
+              ],
+              "challenge": "Create a media-row: 64px avatar (fixed), a title+subtitle block that truncates with ellipsis, and a button pinned right. Shrink the container until truncation kicks in — then remove `min-width:0` and see the break.",
+              "checklist": [
+                {
+                  "id": "read",
+                  "label": "I read “What It Is” carefully"
+                },
+                {
+                  "id": "breakdown",
+                  "label": "I studied the line-by-line breakdown"
+                },
+                {
+                  "id": "ran-code",
+                  "label": "I ran / tried the code example myself"
+                },
+                {
+                  "id": "challenge",
+                  "label": "I completed the mini-challenge"
+                },
+                {
+                  "id": "teach-back",
+                  "label": "I could explain this out loud without looking"
+                }
+              ],
+              "moduleSlug": "flexbox",
+              "moduleTitle": "Flexbox",
+              "track": "css",
+              "language": "css"
+            }
+          ]
+        },
+        {
+          "slug": "css-grid",
+          "title": "CSS Grid",
+          "level": "Intermediate",
+          "order": 4,
+          "minutes": 45,
+          "description": "Two-dimensional layout: explicit tracks, named areas, auto-placement and the repeat() toolkit.",
+          "lessons": [
+            {
+              "slug": "grid-tracks-and-template",
+              "title": "Grid Tracks & Template",
+              "minutes": 15,
+              "what": [
+                "Grid divides a container into rows and columns (tracks) and places items into cells — full 2D control, unlike flexbox's single axis. `grid-template-columns` defines the columns; `fr` units share leftover space proportionally (fraction of free space AFTER fixed tracks and gaps). `repeat(auto-fit, minmax(220px, 1fr))` builds a responsive card grid with NO media queries.",
+                "Named line names and `grid-template-areas` with ASCII-art strings make complex layouts self-documenting: the template literally draws your page. Explicit placement (`grid-column: 2 / 5`) uses line numbers — negative indices count from the end (`-1` = last line)."
+              ],
+              "filename": "grid.css",
+              "code": ".gallery {\n  display: grid;\n  gap: 1rem;\n  /* as many ≥220px columns as fit — responsive, zero breakpoints */\n  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));\n}\n\n.layout {\n  display: grid;\n  grid-template-columns: 240px 1fr;\n  grid-template-areas:\n    \"header header\"\n    \"sidebar main\"\n    \"footer footer\";\n}\n.header { grid-area: header; }\n.sidebar { grid-area: sidebar; }",
+              "breakdown": [
+                [
+                  "grid-template-columns: repeat(auto-fit, minmax(220px, 1fr))",
+                  "auto-fit creates as many ≥220px tracks as fit, then stretches them equally. Rows wrap automatically. The responsive-card-grid one-liner."
+                ],
+                [
+                  "minmax(220px, 1fr)",
+                  "Floor 220px, ceiling flexible. Compare `auto-fill`, which keeps empty tracks — with auto-fit they collapse so items truly stretch."
+                ],
+                [
+                  "240px 1fr",
+                  "Fixed sidebar + fluid main. `fr` claims only space LEFT after gaps and fixed tracks — that's why it never overflows."
+                ],
+                [
+                  "grid-template-areas: \"header header\"",
+                  "ASCII blueprint: each string is a row; repeated name spans columns. All names in a row-path must form rectangles."
+                ],
+                [
+                  "grid-area: header",
+                  "Places the item into the named rectangle. One line per item — the layout reads top-to-bottom in CSS."
+                ]
+              ],
+              "mistakes": [
+                "Mismatched area strings (rows with different cell counts, or an L-shaped area) — the whole declaration is dropped silently. Keep rows equal-length and areas rectangular.",
+                "Expecting `fr` to be a fraction of the container — it's a fraction of REMAINING space. `1fr 2fr` in a 900px grid = 300/600 only with no gaps/fixed tracks.",
+                "Forcing grid for 1D rows (navbars, button groups) — flexbox is simpler there. Grid earns its keep in 2D."
+              ],
+              "challenge": "Lay out a blog page with named areas (header/nav/main/aside/footer), a 260px sidebar on desktop, collapsing to one column under 700px via a media query. No floats.",
+              "checklist": [
+                {
+                  "id": "read",
+                  "label": "I read “What It Is” carefully"
+                },
+                {
+                  "id": "breakdown",
+                  "label": "I studied the line-by-line breakdown"
+                },
+                {
+                  "id": "ran-code",
+                  "label": "I ran / tried the code example myself"
+                },
+                {
+                  "id": "challenge",
+                  "label": "I completed the mini-challenge"
+                },
+                {
+                  "id": "teach-back",
+                  "label": "I could explain this out loud without looking"
+                }
+              ],
+              "moduleSlug": "css-grid",
+              "moduleTitle": "CSS Grid",
+              "track": "css",
+              "language": "css"
+            },
+            {
+              "slug": "placement-and-auto-flow",
+              "title": "Placement & Auto-Flow",
+              "minutes": 14,
+              "what": [
+                "Grid items auto-place into cells in order, flowing row by row. `grid-auto-flow: dense` backfills gaps left by spanning items — great for masonry-ish galleries, but can reorder items visually away from DOM order (accessibility: keep visual order == DOM order for keyboard/screen-reader users).",
+                "Spanning is explicit: `grid-column: span 2` (or `1 / 3` line syntax) makes an item cover two tracks. Implicit tracks (created beyond the explicit template) are sized by `grid-auto-rows`/`grid-auto-columns` — forget this and spanning items create content-sized rows that break rhythm."
+              ],
+              "filename": "placement.css",
+              "code": ".masonry-ish {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  grid-auto-flow: dense;       /* backfill holes */\n  grid-auto-rows: 180px;       /* implicit rows, fixed rhythm */\n}\n\n.featured { grid-column: span 2; grid-row: span 2; }\n.wide     { grid-column: 1 / -1; }   /* full-bleed: first line to last */",
+              "breakdown": [
+                [
+                  "grid-auto-flow: dense",
+                  "Re-scans from the top for every item, filling holes a spanning item left behind. Trade-off: visual order may diverge from DOM order."
+                ],
+                [
+                  "grid-auto-rows: 180px",
+                  "Sizes rows created implicitly by overflow/placement. Without it they'd size to content and the rhythm breaks."
+                ],
+                [
+                  "grid-column: span 2",
+                  "Span syntax: “take 2 tracks wherever I land”. Pair with auto-flow for pack-it-in layouts."
+                ],
+                [
+                  "grid-column: 1 / -1",
+                  "Line-based: from line 1 to line -1 (the final line). Full-width regardless of column count — robust to template changes."
+                ],
+                [
+                  "grid-row: span 2 + span 2",
+                  "Featured tile covers a 2×2 block. With dense flow the layout packs tightly around it."
+                ]
+              ],
+              "mistakes": [
+                "Using `dense` and breaking reading order for screen readers — visual ≠ DOM order confuses assistive tech. Only use when order is truly decorative.",
+                "Line numbers off-by-one: `1 / 3` covers tracks 1–2 (lines ARE the fences, tracks are the fields between).",
+                "Forgetting implicit-track sizing, then wondering why extra rows look uneven."
+              ],
+              "challenge": "Build a 4-column gallery where item 1 spans 2×2 and items 5 spans 2 wide. Toggle `dense` on/off and screenshot the difference in hole-filling.",
+              "checklist": [
+                {
+                  "id": "read",
+                  "label": "I read “What It Is” carefully"
+                },
+                {
+                  "id": "breakdown",
+                  "label": "I studied the line-by-line breakdown"
+                },
+                {
+                  "id": "ran-code",
+                  "label": "I ran / tried the code example myself"
+                },
+                {
+                  "id": "challenge",
+                  "label": "I completed the mini-challenge"
+                },
+                {
+                  "id": "teach-back",
+                  "label": "I could explain this out loud without looking"
+                }
+              ],
+              "moduleSlug": "css-grid",
+              "moduleTitle": "CSS Grid",
+              "track": "css",
+              "language": "css"
+            }
+          ]
+        },
+        {
+          "slug": "responsive-design",
+          "title": "Responsive Design & Media Queries",
+          "level": "Intermediate",
+          "order": 5,
+          "minutes": 40,
+          "description": "Mobile-first breakpoints, fluid layouts that bend before they break, and modern range syntax.",
+          "lessons": [
+            {
+              "slug": "media-queries",
+              "title": "Media Queries",
+              "minutes": 13,
+              "what": [
+                "A media query applies styles conditionally — most often by viewport width: `@media (min-width: 48em) { … }`. Mobile-first means base styles target small screens and `min-width` queries layer enhancements upward: content never depends on JS to appear, and desktop rules ADD rather than REPAIR.",
+                "Use `em` in breakpoints (they follow the user's browser font setting, unlike px) — ~30em / 48em / 64em are sane starting points, but the honest rule is: add a breakpoint where the DESIGN breaks, not at device widths. Modern range syntax `@media (width >= 48em)` reads like the math it is."
+              ],
+              "filename": "responsive.css",
+              "code": "/* Mobile-first base: single column, stacked */\n.grid { display: grid; gap: 1.5rem; grid-template-columns: 1fr; }\n\n/* ≥ 48em (768px): two columns */\n@media (min-width: 48em) {\n  .grid { grid-template-columns: 1fr 1fr; }\n}\n\n/* ≥ 64em (1024px): three columns — modern range syntax */\n@media (width >= 64em) {\n  .grid { grid-template-columns: repeat(3, 1fr); }\n}\n\n/* respect reduced-motion users (see Animations module) */\n@media (prefers-reduced-motion: reduce) {\n  * { animation: none !important; transition: none !important; }\n}",
+              "breakdown": [
+                [
+                  "grid-template-columns: 1fr  (base)",
+                  "The un-queried default IS the mobile layout. No JS, no desktop CSS needed to be usable on phones."
+                ],
+                [
+                  "@media (min-width: 48em)",
+                  "Applies at 768px+. `em` here = initial font-size (16px), so user font settings actually move your breakpoints."
+                ],
+                [
+                  "@media (width >= 64em)",
+                  "Range syntax: same meaning, readable as an inequality, and composable: `(48em <= width < 64em)`."
+                ],
+                [
+                  "prefers-reduced-motion",
+                  "Honours the OS setting for vestibular disorders. Accessibility is a media query too — not just widths."
+                ],
+                [
+                  "breakpoint philosophy",
+                  "Breakpoints belong where the layout breaks (the h1 wraps ugly, cards squeeze), not at iPhone widths. Test by resizing, not by device."
+                ]
+              ],
+              "mistakes": [
+                "Desktop-first with a pile of `max-width` overrides that fight the base styles — mobile-first layering is strictly easier to reason about.",
+                "Hard-coding breakpoints to specific devices (375px etc.) — devices multiply; content-driven breaks don't.",
+                "Touch targets under ~44px on mobile icon buttons — looks fine on desktop, unusable with thumbs. Keep tap targets ≥ 44×44px."
+              ],
+              "challenge": "Take any static layout you've built and make it mobile-first: stack everything under 42em, fluid type with clamp(), and one `prefers-reduced-motion` guard. Resize-test at 320px, 768px, 1400px.",
+              "checklist": [
+                {
+                  "id": "read",
+                  "label": "I read “What It Is” carefully"
+                },
+                {
+                  "id": "breakdown",
+                  "label": "I studied the line-by-line breakdown"
+                },
+                {
+                  "id": "ran-code",
+                  "label": "I ran / tried the code example myself"
+                },
+                {
+                  "id": "challenge",
+                  "label": "I completed the mini-challenge"
+                },
+                {
+                  "id": "teach-back",
+                  "label": "I could explain this out loud without looking"
+                }
+              ],
+              "moduleSlug": "responsive-design",
+              "moduleTitle": "Responsive Design & Media Queries",
+              "track": "css",
+              "language": "css"
+            },
+            {
+              "slug": "mobile-first-and-fluid",
+              "title": "Mobile-First & Fluid Everything",
+              "minutes": 14,
+              "what": [
+                "Fluid design scales continuously between breakpoints instead of jumping: `clamp()` type, `min()`/`max()` widths, percentages and `fr` tracks. Combined with intrinsic sizing (`auto-fit` grids, flex-wrap), many layouts need few or no media queries at all — the layout responds to SPACE, not screen size.",
+                "Container queries (final module) finish the job: components respond to their container's width, so a card in a sidebar and the same card full-width can adapt independently. Until you reach that module, fluid units + wrapping flex/grid get you 90% of the way."
+              ],
+              "filename": "fluid.css",
+              "code": ".shell {\n  /* centered column: fluid gutters, capped measure */\n  width: min(92vw, 72rem);\n  margin-inline: auto;\n}\n\nh2 { font-size: clamp(1.5rem, 4vw + 0.5rem, 2.5rem); }\n\n.cards {\n  display: grid;\n  gap: clamp(1rem, 3vw, 2rem);\n  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));\n}",
+              "breakdown": [
+                [
+                  "width: min(92vw, 72rem)",
+                  "Always 92% of viewport until the 72rem cap. Gutters built-in; no breakpoint needed for the page shell."
+                ],
+                [
+                  "margin-inline: auto",
+                  "Logical property: centres either writing direction (LTR/RTL) — margin-inline is the modern writing-mode-aware choice."
+                ],
+                [
+                  "clamp(1.5rem, 4vw + 0.5rem, 2.5rem)",
+                  "Preferred value is a SUM — legal inside clamp. Type grows smoothly; bounds keep headlines sane."
+                ],
+                [
+                  "minmax(min(100%, 18rem), 1fr)",
+                  "The nested min() prevents overflow: on a 280px screen the 18rem floor would force a horizontal scroll. Tiny screens, one column."
+                ],
+                [
+                  "gap: clamp(1rem, 3vw, 2rem)",
+                  "Spacing breathes with viewport too — fluid rhythm from phone to widescreen."
+                ]
+              ],
+              "mistakes": [
+                "`minmax(18rem, 1fr)` without the inner `min(100%, …)` — on sub-288px screens the grid overflows horizontally.",
+                "Fluid-everything chaos: if EVERYTHING scales, nothing has hierarchy. Anchor a few sizes, fluid-scale the rest.",
+                "Testing only at “device” widths in devtools — resize continuously; fluid layouts fail BETWEEN the presets."
+              ],
+              "challenge": "Rebuild a 3-card row as the auto-fit grid above. Drag-resize from 1400px to 280px: columns should go 3 → 2 → 1 with never a scrollbar. Fix any overflow you find.",
+              "checklist": [
+                {
+                  "id": "read",
+                  "label": "I read “What It Is” carefully"
+                },
+                {
+                  "id": "breakdown",
+                  "label": "I studied the line-by-line breakdown"
+                },
+                {
+                  "id": "ran-code",
+                  "label": "I ran / tried the code example myself"
+                },
+                {
+                  "id": "challenge",
+                  "label": "I completed the mini-challenge"
+                },
+                {
+                  "id": "teach-back",
+                  "label": "I could explain this out loud without looking"
+                }
+              ],
+              "moduleSlug": "responsive-design",
+              "moduleTitle": "Responsive Design & Media Queries",
+              "track": "css",
+              "language": "css"
+            }
+          ]
+        },
+        {
+          "slug": "transitions-and-animations",
+          "title": "Transitions & Animations",
+          "level": "Intermediate",
+          "order": 6,
+          "minutes": 40,
+          "description": "Animate state changes smoothly, choreograph keyframe sequences, and respect reduced-motion users.",
+          "lessons": [
+            {
+              "slug": "transitions",
+              "title": "Transitions",
+              "minutes": 12,
+              "what": [
+                "A transition animates the change between two states (hover, focus, a class toggle). You declare WHICH properties, HOW LONG, and the easing curve: `transition: background-color .25s ease, transform .25s ease`. Transitions are triggered by state changes — no trigger, no animation.",
+                "Animate `transform` and `opacity` for performance: the compositor moves them on the GPU without repainting layout. Animating `width`/`top`/`margin` forces layout every frame and janks on low-end devices. `ease` is cubic-bezier(0.25, 0.1, 0.25, 1) — custom curves via `cubic-bezier()` or `linear()` for springy, multi-stop easings."
+              ],
+              "filename": "transitions.css",
+              "code": ".btn {\n  background: #4f46e5;\n  transform: translateY(0);\n  transition: transform .2s ease, background-color .2s ease,\n              box-shadow .2s ease;\n}\n.btn:hover {\n  background: #4338ca;\n  transform: translateY(-2px);   /* compositor-friendly */\n  box-shadow: 0 8px 20px rgb(79 70 229 / .35);\n}\n.btn:active { transform: translateY(0) scale(.98); }",
+              "breakdown": [
+                [
+                  "transition: transform .2s ease, …",
+                  "Per-property list — each gets its own duration/easing. Shorthand order: property duration easing delay."
+                ],
+                [
+                  "transform: translateY(-2px)",
+                  "GPU-composited: the browser moves the already-rendered layer. No layout, no paint — 60fps even on phones."
+                ],
+                [
+                  "background-color transition",
+                  "Colour DOES repaint, but it's cheap on small elements. The expensive ones are layout properties (width/top/margin)."
+                ],
+                [
+                  "box-shadow …",
+                  "Shadows paint too; keep blur radii moderate on large surfaces. The .35 alpha keeps it subtle."
+                ],
+                [
+                  ":active scale(.98)",
+                  "Press feedback: instant tactile response. `transform` combines translate+scale in one property — last value wins, order matters."
+                ]
+              ],
+              "mistakes": [
+                "Animating `width`/`height`/`top` for movement — use `transform: translate()` instead; watch the jank vanish.",
+                "`transition: all .3s` — animates unintended properties (and can animate layout properties you forgot). List properties explicitly.",
+                "No `:focus-visible` style — keyboard users get hover-only feedback. Mirror hover affordances on focus."
+              ],
+              "challenge": "Make a card that lifts on hover (`translateY(-4px)` + shadow) with a .25s ease, and a separate element animating `width` 100→200px. Compare smoothness scrolling; then switch the second to `transform: scaleX` and re-test.",
+              "checklist": [
+                {
+                  "id": "read",
+                  "label": "I read “What It Is” carefully"
+                },
+                {
+                  "id": "breakdown",
+                  "label": "I studied the line-by-line breakdown"
+                },
+                {
+                  "id": "ran-code",
+                  "label": "I ran / tried the code example myself"
+                },
+                {
+                  "id": "challenge",
+                  "label": "I completed the mini-challenge"
+                },
+                {
+                  "id": "teach-back",
+                  "label": "I could explain this out loud without looking"
+                }
+              ],
+              "moduleSlug": "transitions-and-animations",
+              "moduleTitle": "Transitions & Animations",
+              "track": "css",
+              "language": "css"
+            },
+            {
+              "slug": "keyframes-and-animation",
+              "title": "Keyframes & Animation",
+              "minutes": 14,
+              "what": [
+                "Keyframes define a full timeline independent of state changes: `@keyframes pulse { 0% {…} 50% {…} 100% {…} }`, applied with `animation: pulse 2s ease-in-out infinite`. Between keyframes the browser interpolates; `animation-fill-mode` controls before/after behaviour, and delays can be negative to start mid-flight.",
+                "Stagger via `animation-delay` per item (often `calc(var(--i) * 80ms)` from an inline `--i`). And always gate decorative motion behind `@media (prefers-reduced-motion: no-preference)` — vestibular disorders make gratuitous motion a genuine barrier."
+              ],
+              "filename": "keyframes.css",
+              "code": "@keyframes rise {\n  from { opacity: 0; transform: translateY(12px); }\n  to   { opacity: 1; transform: translateY(0); }\n}\n\n.item {\n  opacity: 0;\n  animation: rise .5s ease forwards;\n  animation-delay: calc(var(--i, 0) * 90ms);  /* stagger */\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .item { animation: none; opacity: 1; }\n}",
+              "breakdown": [
+                [
+                  "@keyframes rise { from…to… }",
+                  "`from`/`to` = 0%/100%. Multi-stop timelines use percentages (0%, 50%, 100%) — bounce and pulse live there."
+                ],
+                [
+                  "opacity: 0  (base style)",
+                  "Pre-animation state. With a delay, the element would show until the animation starts — set the start state in CSS or use fill-mode backwards."
+                ],
+                [
+                  "animation: rise .5s ease forwards",
+                  "`forwards` keeps the END state after finishing. Without it, the element snaps back to its base style."
+                ],
+                [
+                  "calc(var(--i, 0) * 90ms)",
+                  "Each item carries `--i: 0`, `--i: 1`, … inline; delays stagger 0ms, 90ms, 180ms… One rule animates any list length."
+                ],
+                [
+                  "prefers-reduced-motion block",
+                  "Motion-sensitive users get the final state instantly. Note `opacity: 1` restores visibility — removing the animation alone would strand them at 0."
+                ]
+              ],
+              "mistakes": [
+                "Forgetting `forwards`/backwards fill — elements flash visible before delayed animations start, or snap back after.",
+                "Animating infinite decorative loops behind “hide” buttons that don't exist — respect the OS setting instead (above).",
+                "Staggering with nth-child(1)…nth-child(20) rules — use `calc(var(--i) * step)` and set `--i` inline; it scales to any N."
+              ],
+              "challenge": "Create a 6-item staggered fade-up list (set `--i` inline per item). Then add a `prefers-reduced-motion` block and emulate it in devtools Rendering → reduced motion. Confirm items appear instantly.",
+              "checklist": [
+                {
+                  "id": "read",
+                  "label": "I read “What It Is” carefully"
+                },
+                {
+                  "id": "breakdown",
+                  "label": "I studied the line-by-line breakdown"
+                },
+                {
+                  "id": "ran-code",
+                  "label": "I ran / tried the code example myself"
+                },
+                {
+                  "id": "challenge",
+                  "label": "I completed the mini-challenge"
+                },
+                {
+                  "id": "teach-back",
+                  "label": "I could explain this out loud without looking"
+                }
+              ],
+              "moduleSlug": "transitions-and-animations",
+              "moduleTitle": "Transitions & Animations",
+              "track": "css",
+              "language": "css"
+            }
+          ]
+        },
+        {
+          "slug": "custom-properties-and-architecture",
+          "title": "Custom Properties & Architecture",
+          "level": "Advanced",
+          "order": 7,
+          "minutes": 45,
+          "description": "Design tokens via CSS variables, cascade layers, and naming systems that scale past one file.",
+          "lessons": [
+            {
+              "slug": "custom-properties",
+              "title": "Custom Properties (Variables)",
+              "minutes": 14,
+              "what": [
+                "Custom properties (`--brand: #4f46e5`) are runtime CSS variables declared on any element — conventionally `:root` for design tokens. `var(--brand)` reads them, with inheritance and runtime switching (dark mode = redefine tokens under a class/media query — zero component CSS changes). Unlike Sass variables, they respond to conditions and can be set from JS.",
+                "Fallbacks are built in: `var(--brand, hotpink)`. The `calc()` partner turns tokens into scales: spacing rhythm, fluid type. Registering a property with `@property` gives it a type, initial value, and — crucially — makes it ANIMATABLE (registered custom properties can transition/interpolate)."
+              ],
+              "filename": "tokens.css",
+              "code": ":root {\n  --brand: oklch(0.55 0.22 270);\n  --surface: oklch(0.99 0.005 270);\n  --ink: oklch(0.28 0.03 270);\n  --space: 1rem;\n}\n@media (prefers-color-scheme: dark) {\n  :root {\n    --surface: oklch(0.16 0.02 270);\n    --ink: oklch(0.92 0.02 270);\n  }\n}\n.card {\n  background: var(--surface);\n  color: var(--ink);\n  padding: calc(var(--space) * 1.5);\n  border-top: 3px solid var(--brand, hotpink);\n}",
+              "breakdown": [
+                [
+                  ":root { --brand: … }",
+                  "Token definition scope: inherited by EVERYTHING. `:root` is the <html> element — the global design-token layer."
+                ],
+                [
+                  "@media (prefers-color-scheme: dark)",
+                  "Redefine ONLY tokens; components referencing var() update automatically — dark mode with no component edits."
+                ],
+                [
+                  "color: var(--ink)",
+                  "Consumers never hard-code colours. This single indirection is what makes theming possible."
+                ],
+                [
+                  "calc(var(--space) * 1.5)",
+                  "Custom properties compose with calc() — spacing scales derived from one base token."
+                ],
+                [
+                  "var(--brand, hotpink)",
+                  "Fallback fires only if --brand is undefined/invalid. Defensive theming for third-party embeds."
+                ]
+              ],
+              "mistakes": [
+                "Hard-coded hex values scattered through components — the token system only works if components consume var() exclusively.",
+                "Circular or typo'd names (`--brnad`) — var() silently falls back; unregistered typos fail invisibly. Name carefully, lint if you can.",
+                "Expecting unregistered custom properties to transition — register with @property (type + initial-value) or the animation jumps."
+              ],
+              "challenge": "Theme a small card + button entirely with tokens, then add a `.theme-ocean` class overriding --brand/--surface. Toggle the class and watch components restyle without a single component-rule change.",
+              "checklist": [
+                {
+                  "id": "read",
+                  "label": "I read “What It Is” carefully"
+                },
+                {
+                  "id": "breakdown",
+                  "label": "I studied the line-by-line breakdown"
+                },
+                {
+                  "id": "ran-code",
+                  "label": "I ran / tried the code example myself"
+                },
+                {
+                  "id": "challenge",
+                  "label": "I completed the mini-challenge"
+                },
+                {
+                  "id": "teach-back",
+                  "label": "I could explain this out loud without looking"
+                }
+              ],
+              "moduleSlug": "custom-properties-and-architecture",
+              "moduleTitle": "Custom Properties & Architecture",
+              "track": "css",
+              "language": "css"
+            },
+            {
+              "slug": "naming-and-architecture",
+              "title": "Naming & Architecture (BEM, Layers)",
+              "minutes": 14,
+              "what": [
+                "As CSS grows, naming discipline matters more than clever selectors. BEM (Block__Element--Modifier) gives every class a self-describing, flat name — `.card`, `.card__title`, `.card--featured` — with specificity (0,1,0) everywhere, so overrides never become specificity wars. Alternatives: CUBE (utility-first composition) and Tailwind-style utilities; the shared principle is FLAT classes, composition over nesting.",
+                "`@layer` adds explicit cascade ordering: `theme, base, components, utilities` — later layers win regardless of specificity, and unlayered styles beat ALL layered ones (a gotcha to use deliberately for resets). Layers let a utility class reliably override a component without `!important`."
+              ],
+              "filename": "architecture.css",
+              "code": "@layer reset, base, components, utilities;\n\n/* BEM: block / element / modifier — flat, (0,1,0) each */\n.card { padding: 1.25rem; }\n.card__title { font-size: 1.25rem; margin: 0 0 .5rem; }\n.card__title--muted { color: var(--ink-soft); }\n.card--featured { border-top: 3px solid var(--brand); }\n\n@layer components {\n  .btn { padding: .5rem 1rem; border-radius: .5rem; }\n}\n@layer utilities {\n  .u-text-center { text-align: center; }  /* reliably wins */\n}",
+              "breakdown": [
+                [
+                  "@layer reset, base, components, utilities;",
+                  "Declares the order ONCE. Later layers beat earlier ones at any specificity — `!important` inverts this (earlier layer wins), rarely needed."
+                ],
+                [
+                  ".card__title",
+                  "BEM element: ALWAYS (0,1,0) specificity. No `.card .card__title` chains — flat rules compose and override predictably."
+                ],
+                [
+                  ".card--featured",
+                  "Modifier flag: same block, variant styling. Toggle by adding/removing one class in markup or JS."
+                ],
+                [
+                  "@layer components { .btn … }",
+                  "Organising rules into layers documents intent: components here, override utilities below. Order in file stops mattering."
+                ],
+                [
+                  "unlayered styles caveat",
+                  "Styles OUTSIDE any layer beat every layered style! Put only deliberate global resets unlayered — everything else belongs in a layer."
+                ]
+              ],
+              "mistakes": [
+                "Nesting selectors 4-deep (`.a .b .c .d`) — specificity balloons and markup refactors break styles. Flat BEM/utility classes don't.",
+                "Assuming later-in-file wins inside layers — layer order dominates source order. A utilities layer beats components even if written first.",
+                "Mixing BEM with utility soup randomly on the same element for the same property — pick a system per concern: components vs one-off utilities."
+              ],
+              "challenge": "Refactor a nested stylesheet snippet (`.list .item a {…}` chains) into BEM classes with `@layer components`, then add one utility that overrides a component colour WITHOUT `!important`. Prove it in devtools' cascade pane.",
+              "checklist": [
+                {
+                  "id": "read",
+                  "label": "I read “What It Is” carefully"
+                },
+                {
+                  "id": "breakdown",
+                  "label": "I studied the line-by-line breakdown"
+                },
+                {
+                  "id": "ran-code",
+                  "label": "I ran / tried the code example myself"
+                },
+                {
+                  "id": "challenge",
+                  "label": "I completed the mini-challenge"
+                },
+                {
+                  "id": "teach-back",
+                  "label": "I could explain this out loud without looking"
+                }
+              ],
+              "moduleSlug": "custom-properties-and-architecture",
+              "moduleTitle": "Custom Properties & Architecture",
+              "track": "css",
+              "language": "css"
+            }
+          ]
+        },
+        {
+          "slug": "container-queries-and-modern-layout",
+          "title": "Container Queries & Modern Layout",
+          "level": "Advanced",
+          "order": 8,
+          "minutes": 50,
+          "description": "Components that respond to their container, :has() relationships, scroll-snap and the newest layout tricks.",
+          "lessons": [
+            {
+              "slug": "container-queries",
+              "title": "Container Queries",
+              "minutes": 15,
+              "what": [
+                "Media queries respond to the VIEWPORT; container queries respond to a CONTAINER's size. Declare `container-type: inline-size` on a wrapper, then `@container (min-width: 30rem)` inside it restyles descendants based on the wrapper — the same card component adapts narrow-in-a-sidebar and wide-in-main, with zero duplication.",
+                "Container units (`cqw`, `cqi`) size relative to the container. Browser support is universal in modern evergreen browsers (2023+). This is the correct primitive for design systems and component libraries: a component's behaviour travels with it wherever it's placed."
+              ],
+              "filename": "container.css",
+              "code": ".card-shell { container-type: inline-size; }  /* the container */\n\n.card { display: grid; gap: 1rem; }               /* stacked (narrow) */\n\n@container (min-width: 28rem) {\n  .card { grid-template-columns: 180px 1fr; }     /* side-by-side */\n  .card h3 { font-size: 1.25rem; }\n}\n\n@container (min-width: 48rem) {\n  .card { grid-template-columns: 260px 1fr; }\n  .card p { font-size: 1.05rem; }\n}",
+              "breakdown": [
+                [
+                  "container-type: inline-size",
+                  "Makes .card-shell a queryable container for its inline (width) axis. Its children may now use @container — the shell itself needs a definite size from layout."
+                ],
+                [
+                  ".card { display: grid }  base",
+                  "Mobile/narrow treatment is the DEFAULT (stacked) — container queries inherit mobile-first thinking."
+                ],
+                [
+                  "@container (min-width: 28rem)",
+                  "Not the viewport — the SHELL's width. Drop this card into a sidebar and the viewport query would lie; the container query tells the truth."
+                ],
+                [
+                  "rule placement",
+                  "@container blocks live wherever the component CSS lives — descendants of the container get styled. The container's OWN styles can't be queried from inside (chicken-and-egg avoided by design)."
+                ],
+                [
+                  "unit siblings: cqw/cqi",
+                  "`1cqw` = 1% of container width. Combined with clamp() you get container-relative fluid type inside components."
+                ]
+              ],
+              "mistakes": [
+                "Querying the container element itself from inside its own @container block — style descendants (or use style queries, newer still).",
+                "Forgetting the container needs a size: `container-type: inline-size` on a shrink-to-fit wrapper can collapse weirdly. Give shells layout-driven widths (grid/flex children).",
+                "Reaching for viewport media queries for embeddable components — a widget in a narrow sidebar on a 4K monitor breaks. Containers don't lie."
+              ],
+              "challenge": "Build one card component, place two copies: one in a 320px sidebar shell, one in a full-width shell. Add @container rules at 28rem/48rem so each copy lays out differently with IDENTICAL markup. Verify by resizing only the sidebar.",
+              "checklist": [
+                {
+                  "id": "read",
+                  "label": "I read “What It Is” carefully"
+                },
+                {
+                  "id": "breakdown",
+                  "label": "I studied the line-by-line breakdown"
+                },
+                {
+                  "id": "ran-code",
+                  "label": "I ran / tried the code example myself"
+                },
+                {
+                  "id": "challenge",
+                  "label": "I completed the mini-challenge"
+                },
+                {
+                  "id": "teach-back",
+                  "label": "I could explain this out loud without looking"
+                }
+              ],
+              "moduleSlug": "container-queries-and-modern-layout",
+              "moduleTitle": "Container Queries & Modern Layout",
+              "track": "css",
+              "language": "css"
+            },
+            {
+              "slug": "modern-layout-tricks",
+              "title": "Modern Layout Tricks",
+              "minutes": 15,
+              "what": [
+                "`:has()` — “parent selector” — styles an element based on its contents: `form:has(input:invalid)` highlights the whole form, or `.card:has(img) {…}` gives image-less cards a different layout. It shipped in all evergreen browsers by 2023 and is safe for progressive enhancement today.",
+                "Scroll-snap (`scroll-snap-type: x mandatory` + `scroll-snap-align`) gives carousels native, accessible paging without JS. Logical properties (`margin-inline-start`, `inset-inline-end`) make layouts direction-aware for RTL for free. And `aspect-ratio` reserves space for media before it loads — no CLS (cumulative layout shift) surprises."
+              ],
+              "filename": "modern.css",
+              "code": "/* :has — style the parent by its contents */\n.field:has(:user-invalid) { border-color: #dc2626; }\n.card:has(> img) { padding-top: 0; }        /* media flush to top */\n\n/* scroll-snap carousel, no JavaScript */\n.carousel {\n  display: flex; overflow-x: auto;\n  scroll-snap-type: x mandatory;\n}\n.carousel > * { scroll-snap-align: start; flex: 0 0 85%; }\n\n/* reserve media space: zero layout shift */\nfigure img { aspect-ratio: 16 / 9; width: 100%; object-fit: cover; }\n\n/* logical properties: RTL-safe spacing */\n.note { margin-inline-start: 1rem; padding-inline: 1.25rem; }",
+              "breakdown": [
+                [
+                  ".field:has(:user-invalid)",
+                  ":has() matches by DESCENDANT state — the parent reacts to the child's validity. `:user-invalid` only flags after user interaction, so no angry red fields on load."
+                ],
+                [
+                  ".card:has(> img)",
+                  "Child-combinator inside :has — cards WITH a top image drop top padding and bleed the image edge-to-edge."
+                ],
+                [
+                  "scroll-snap-type: x mandatory",
+                  "`mandatory` forces resting positions onto snap points — the carousel can't stop half-way between cards. `proximity` is gentler."
+                ],
+                [
+                  "flex: 0 0 85%",
+                  "Each slide takes 85% of the viewport so the NEXT card peeks — the affordance that says “scroll me”."
+                ],
+                [
+                  "aspect-ratio: 16 / 9 + width: 100%",
+                  "Box reserves 16:9 space pre-load; object-fit: cover crops the photo to fill without distortion. CLS ≈ 0."
+                ]
+              ],
+              "mistakes": [
+                "Heavy `:has()` selectors on huge subtrees (performance was the early concern; modern engines handle typical use fine — don't write `:has(*)` fishing expeditions).",
+                "Snap carousels with `mandatory` + variable slide widths that can never satisfy snapping — keep slides uniform or use `proximity`.",
+                "Hard-coded physical properties (`margin-left`) in i18n-facing products — logical properties flip automatically for RTL locales."
+              ],
+              "challenge": "Build: (1) a form field group that turns red via :has(:user-invalid); (2) a 3-slide snap carousel with peek affordance; (3) an image figure using aspect-ratio. Ship all three with zero JavaScript.",
+              "checklist": [
+                {
+                  "id": "read",
+                  "label": "I read “What It Is” carefully"
+                },
+                {
+                  "id": "breakdown",
+                  "label": "I studied the line-by-line breakdown"
+                },
+                {
+                  "id": "ran-code",
+                  "label": "I ran / tried the code example myself"
+                },
+                {
+                  "id": "challenge",
+                  "label": "I completed the mini-challenge"
+                },
+                {
+                  "id": "teach-back",
+                  "label": "I could explain this out loud without looking"
+                }
+              ],
+              "moduleSlug": "container-queries-and-modern-layout",
+              "moduleTitle": "Container Queries & Modern Layout",
+              "track": "css",
+              "language": "css"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
